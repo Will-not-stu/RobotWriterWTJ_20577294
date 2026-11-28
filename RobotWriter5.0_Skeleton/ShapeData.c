@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>             // For string manipulation functions
-#include "ReadShapesFile.h"     // Might want to include stdint.h
+#include "ShapeData.h"     // Might want to include stdint.h
 
 int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // ** allows function to allocate memory and update shape pointer in main.c
 {                                                                           /* All structs should be defined in the header file */

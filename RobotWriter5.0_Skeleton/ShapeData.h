@@ -1,5 +1,5 @@
-#ifndef ReadShapesFile_H                  // Checks function has not already been defined
-#define ReadShapesFile_H                  
+#ifndef ShapeData_H                  // Checks function has not already been defined
+#define ShapeData_H                  
 
     typedef struct                  // Stroke data of one movement instruction
     {
