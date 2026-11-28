@@ -6,8 +6,8 @@
 #include "serial.h"
 
 /* Student written functions*/
-#include "ReadShapesFile.h"
-
+#include "ShapeData.h"
+#include "GameSetup.h"
 
 #define bdrate 115200               /* 115200 baud */
 
@@ -15,21 +15,35 @@ void SendCommands (char *buffer );
 
 int main()
 {
-    const char *FileName = "ShapeStrokeData.txt"; // const char * is a pointer to read-only data, so the string literal cannot be modified
+    const char *FileName = "ShapeStrokeData.txt"; // const char * is a pointer to read-only data, so the string literally cannot be modified
     Shape *shapes = NULL;           // Pointer to an array of Shape structures, no memory allocated yet, so nothing to point to
     int numShapes = 0;              // Number of shapes read from the file
 
+/* Read the shape data file */
     int ReadFile = ReadShapesFile(FileName, &shapes, &numShapes);
-        if (ReadFile != 1)
+        if (ReadFile != 0)
         {
             printf("Error: Unable to load shapes file, error specified above!\n");
             return 1;
         }
     
-    
+/* Identify players and their shapes */
+    int player1Shape = -1, player2Shape = -1;             // -1 shows that players have not selected a shape, 0 is an array index
+    if (ShapeSelection(shapes, numShapes, &player1Shape, &player2Shape) != 0)
+        {
+            printf("Error: There was an issue when the players were selecting their shapes");
+            FreeShapeData(shapes, numShapes);
+            return 1;
+        }
 
-
-
+/* Selection of the size of the playing grid */
+    float GridSize;
+    if (GridSizeSelection(&GridSize) != 0)
+        {
+            printf("Error: There was an issue when the grid size was being selected");
+            FreeShapeData(shapes, numShapes);
+            return 1;
+        }
 
 
 
