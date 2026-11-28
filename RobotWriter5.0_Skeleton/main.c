@@ -35,6 +35,7 @@ int main()
             FreeShapeData(shapes, numShapes);
             return 1;
         }
+    int PlayerShapes [2] = {player1Shape, player2Shape};  
 
 /* Selection of the size of the playing grid */
     float GridSize;
@@ -45,7 +46,20 @@ int main()
             return 1;
         }
 
-
+/* Shapes to be scaled according to the grid size */
+    float BoxSize = GridSize/3.0f;          // 3.0f affirms that 3 is a float
+    float ScaleFactor [2], offsetX [2], offsetY [2], Xmin [2], Ymax [2]; // array of 2 as each players shape might be of different bounding dimensions
+    int i;
+    /* Loop for each players shape to be scaled */
+    for (i = 0; i < 2; i++)                                             // Need to be aware of array indexing starting at 2
+        {
+            if (ShapeScale(BoxSize, &shapes[PlayerShapes[i]], &ScaleFactor[i], &offsetX[i], &offsetY[i], &Xmin[i], &Ymax[i]) != 0)
+                {
+                    printf("Error: There was an issue with the scaling of player %d's shape", i + 1);
+                    FreeShapeData(shapes, numShapes);
+                    return 1;
+                }
+        }
 
 
 

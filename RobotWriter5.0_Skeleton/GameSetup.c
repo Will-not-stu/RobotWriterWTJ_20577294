@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <math.h>
 #include "GameSetup.h"
 
 int ShapeSelection(Shape *shapes, int numShapes, int *player1Shape, int *player2Shape)
@@ -115,5 +116,61 @@ int GridSizeSelection(float *GridSize)
 /* All checks successfully completed */
     printf("Success: Grid size was selected successfully\n");
     *GridSize = InputSize;
+    return 0;
+}
+
+int ShapeScale(float BoxSize, const Shape *shape, float *ScaleFactor, float *offsetX, float *offsetY, float *Xmin, float *Ymax)
+{
+    float BoxSizeAvailable = BoxSize - 4.0f, maxY, maxX, minY, minX, Width, Height;
+    int i;
+
+/* Set first stroke data to min and max co-ordinates simultaneously */
+    maxX = shape->points[0].x;
+    maxY = shape->points[0].y;
+    minX = shape->points[0].x;
+    minY = shape->points[0].y;
+
+/* Start looping through coordinates to find max and min values */
+    for (i = 1; i < shape->numPoints; i++)
+        {
+            if (shape->points[i].x > maxX)
+                {
+                    maxX = shape->points[i].x;
+                }
+            if (shape->points[i].x < minX)
+                {
+                    minX = shape->points[i].x;
+                }
+            if (shape->points[i].y > maxY)
+                {
+                    maxY = shape->points[i].y;
+                }
+            if (shape->points[i].y < minY)
+                {
+                    minY = shape->points[i].y;
+                }
+        }
+
+/* Calculate dimensions of bounding box */
+    Width = maxX - minX;
+    Height = maxY - minY;
+
+/* Check that bounding dimensions are non-0*/
+    if (Width <=0 || Height <= 0)
+        {
+            printf("Error: The bounding dimensions of the shape are invalid");
+            return 1;
+        }
+
+/* Determine the scale factor */
+    *ScaleFactor = BoxSizeAvailable / fmaxf(Width, Height);
+
+/* Determine padding offsets */
+    *offsetX = (BoxSize - (Width * *ScaleFactor)) / 2;
+    *offsetY = (BoxSize - (Height * *ScaleFactor)) / 2;
+
+/* Return bounding dimensions for shape transformation later */
+    *Xmin = minX;                                               
+    *Ymax = maxY;
     return 0;
 }
