@@ -12,5 +12,6 @@ int WaitForReply (void);                        // Wait for OK function
 int WaitForDollar (void);                       // Wait for '$' function (for startup)
 int CanRS232PortBeOpened ( void );              // Port open check
 void CloseRS232Port (void);
+void SendCommands(char *buffer);                // Making SendCommands available to other functions
 
 #endif // SERIAL_H_INCLUDED

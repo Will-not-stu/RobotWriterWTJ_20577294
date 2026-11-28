@@ -8,10 +8,9 @@
 /* Student written functions*/
 #include "ShapeData.h"
 #include "GameSetup.h"
+#include "Drawing.h"
 
 #define bdrate 115200               /* 115200 baud */
-
-void SendCommands (char *buffer );
 
 int main()
 {
@@ -32,7 +31,7 @@ int main()
     if (ShapeSelection(shapes, numShapes, &player1Shape, &player2Shape) != 0)
         {
             printf("Error: There was an issue when the players were selecting their shapes");
-            FreeShapeData(shapes, numShapes);
+            FreeShapeData(&shapes, &numShapes);
             return 1;
         }
     int PlayerShapes [2] = {player1Shape, player2Shape};  
@@ -42,7 +41,7 @@ int main()
     if (GridSizeSelection(&GridSize) != 0)
         {
             printf("Error: There was an issue when the grid size was being selected");
-            FreeShapeData(shapes, numShapes);
+            FreeShapeData(&shapes, &numShapes);
             return 1;
         }
 
@@ -56,55 +55,19 @@ int main()
             if (ShapeScale(BoxSize, &shapes[PlayerShapes[i]], &ScaleFactor[i], &offsetX[i], &offsetY[i], &Xmin[i], &Ymax[i]) != 0)
                 {
                     printf("Error: There was an issue with the scaling of player %d's shape", i + 1);
-                    FreeShapeData(shapes, numShapes);
+                    FreeShapeData(&shapes, &numShapes);
                     return 1;
                 }
         }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    char buffer[100];
- 
+/* Start up the robot before any drawing occurs */
+    char buffer [100];
     // If we cannot open the port then give up immediatly
     if ( CanRS232PortBeOpened() == -1 )
     {
-        printf ("\nUnable to open the COM port (specified in serial.h) ");
-        exit (0);
+        printf("Error: Unable to open the COM port\n");
+        FreeShapeData(&shapes, &numShapes);
+        return 1;
     }
 
     // Time to wake up the robot
@@ -129,26 +92,61 @@ int main()
     sprintf (buffer, "S0\n");
     SendCommands(buffer);
 
-    // These are sample commands to draw out some information - these are the ones you will be generating.
-    sprintf (buffer, "G0 X-13.41849 Y0.000\n");
-    SendCommands(buffer);
-    sprintf (buffer, "S1000\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G1 X-13.41849 Y-4.28041\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G1 X-13.41849 Y0.0000\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G1 X-13.41089 Y4.28041\n");
-    SendCommands(buffer);
-    sprintf (buffer, "S0\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G0 X-7.17524 Y0\n");
-    SendCommands(buffer);
-    sprintf (buffer, "S1000\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G0 X0 Y0\n");
-    SendCommands(buffer);
-    
+/* Draw the grid */
+    GridDrawing(GridSize, BoxSize);
+    sprintf(buffer, "S0");
+    sprintf(buffer, "G0 X0 Y0");                    // Return pen to the origin
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // Before we exit the program we need to close the COM port
     CloseRS232Port();
