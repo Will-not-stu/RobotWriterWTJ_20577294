@@ -56,7 +56,7 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
                 }
 
             TransformCoord(&shapes[PlayerShapes[CurrentPlayer - 1]], TransformedPoints, BoxSize, ScaleFactor[CurrentPlayer - 1], offsetX[CurrentPlayer - 1], offsetY[CurrentPlayer - 1], Xmin[CurrentPlayer - 1], Ymax[CurrentPlayer - 1], x, y);
-            
+
             /* Draw the shape */
             
             /* Update the board array and increment numTurns */
@@ -110,5 +110,32 @@ int ValidateMove(const int Board[3][3], int CurrentPlayer, int *x, int *y)
                     printf("Error: You have made too many attempts to select a valid box\n");
                     return 1;
                 }
+        }
+}
+
+void TransformCoord(const Shape *shape, Point *TransformedPoints, float BoxSize, const float ScaleFactor, const float offsetX, const float offsetY, const float Xmin, const float Ymax, int x, int y)
+{
+    int Column = x - 1, Row = -y - 1, i;
+    float BoxOriginX, BoxOriginY, BoundedOriginX, BoundedOriginY;
+
+/* Find the top left coordinate of the selected box */
+    BoxOriginX = Column * BoxSize;
+    BoxOriginY = Row * BoxSize * -1;                // Y-coords are negative for the robot
+
+/* Include the offsets to find the top left corner of the scaled bounding box */
+    BoundedOriginX = BoxOriginX + offsetX;
+    BoundedOriginY = BoxOriginY - offsetY;
+
+/* Instigate a for loop to store each new coordinate in a temporary array */
+    for(i = 0; i < shape->numPoints; i++)
+        {
+            /* Transform the x-coordinate of the current stroke data */
+            TransformedPoints[i].x = BoundedOriginX + ScaleFactor*(shape->points[i].x - Xmin);
+
+            /* Transform the y-coordinate of the current stroke data */
+            TransformedPoints[i].y = BoundedOriginY + ScaleFactor*(shape->points[i].y - Ymax);
+
+            /* Retain the original PenState as this does not change */
+            TransformedPoints[i].penState = shape->points[i].penState;
         }
 }
