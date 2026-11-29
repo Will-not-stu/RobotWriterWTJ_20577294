@@ -4,10 +4,9 @@
 
 #include "GamePlay.h"
 
-int PlayGame(const Shape *shapes, const int PlayerShapes, float BoxSize, const float ScaleFactor, const float offsetX, const float offsetY, const float Xmin, const float Ymax)
+int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, const float ScaleFactor [2], const float offsetX [2], const float offsetY [2], const float Xmin [2], const float Ymax [2])
 {
     int Board [3][3] = {0}, numTurns = 0, x, y; // x, y stores grid coordinates of the box selected by the current player
-    int InvalidInput, Result, attempts, character;                  // User input validation variables used in previous functions
     srand(time(NULL));                                              // Initialises the rand function with a seed, the seed time(NULL) means the same sequence of random numbers generated is not the same every time
 
 /* Establish which player goes first using a random number generator to avoid more user input validation */
@@ -15,42 +14,101 @@ int PlayGame(const Shape *shapes, const int PlayerShapes, float BoxSize, const f
 
 /* Display grid coordinate system */
     printf("The grid coordinate system is shown below:\n\n");
-    for (y = -1; y >= -3; y--)
+    for (y = -1; y >= -3; y--)                                  // Grid goes from -1 to -3 in the y direction
         {
             for (x = 1; x <= 3; x++)
                 {
-                    printf(" (%d,%d) ", x, y);
+                    printf(" (%d,%d) ", x, y);                  // Displays coordinate of the box in the box
                     if (x < 3)
                         {
-                            printf("|");
+                            printf("|");                        // Vertical grid border formatting
                         }
                 }
             printf("\n");
             if (y > -3)
                 {
-                    printf("-------+-------+-------\n");
+                    printf("-------+-------+-------\n");        // Horizontal grid border formatting
                 }
         }
-    printf("Please enter your coordinates in the format: x y\n");
-    printf("It is inportant to note that the y-coordinate is negative, please include the negative!\n");
+    printf("Please enter your co-ordinates in the format: x y\n");
+    printf("It is inportant to note that the y-co-ordinate is negative, please include the negative!\n");
     printf("You will be given 3 attempts to select a valid box\n");
 
 /* Game loop setup 9 turns for a full game and 5 turns minimum until a winner can be checked for */
     while(numTurns < 9)
         {
             /* Obtain and validate the current players coordinate selection */
-
+            if (ValidateMove(Board, CurrentPlayer, &x, &y) != 0)
+                {
+                    printf("Error: There was an issue when validating player %d box selection\n", CurrentPlayer);
+                    return 1;
+                }
+            
             /* Transform coordinates of the current players shape, according to their selected coordinates */
+            Point *TransformedPoints = NULL;
+            int NumPoints = shapes[PlayerShapes[CurrentPlayer - 1]].numPoints;
+            TransformedPoints = calloc(NumPoints, sizeof(Point));                         
+                                                                        
+            if (TransformedPoints == NULL)
+                {
+                    printf("Error: Transformed shape memory allocation failed\n");
+                    return 1;
+                }
 
+            TransformCoord(&shapes[PlayerShapes[CurrentPlayer - 1]], TransformedPoints, BoxSize, ScaleFactor[CurrentPlayer - 1], offsetX[CurrentPlayer - 1], offsetY[CurrentPlayer - 1], Xmin[CurrentPlayer - 1], Ymax[CurrentPlayer - 1], x, y);
+            
             /* Draw the shape */
-
-            /* Update the board and array and increment numTurns */
+            
+            /* Update the board array and increment numTurns */
+            Board[-(y) - 1][x - 1] = CurrentPlayer;
+            numTurns++;
 
             /* If numTurns >=5 then check for winner begins */
 
             /* If a winner is returned draw the winning line */
 
             /* Switch player */
+            CurrentPlayer = 3 - CurrentPlayer;                                           // 3-2 = 1 and 3-1 = 2 so will always switch to the next player
         }
     return 0;
+}
+
+int ValidateMove(const int Board[3][3], int CurrentPlayer, int *x, int *y)
+{
+    int InvalidInput, Result, character;                  // User input validation variables used in previous functions
+    int attempts = 0;
+
+/* User input validation loop */
+    while(1)
+        {
+            InvalidInput = 0;
+            printf("Player %d please enter your selected box co-ordinates 'x y': ", CurrentPlayer);
+            Result = scanf("%d %d", x, y);
+
+            if (Result == EOF)                                          // No more input available not a user input error, tends to keep returning EOF, look at manpage for more info on why we complete this check
+                {
+                    return 1;
+                }
+                    
+            while((character = getchar()) != '\n' && character != EOF)  // Checking remaining characters in the input as long as it is not a space and the end of the input
+                {
+                    if(character != ' ' && character != '\t')           // If the remaining characters are not spaces or tabs then it is an invalid input
+                        {
+                            InvalidInput++;
+                        }
+                }
+                    
+            if (Result == 2 && InvalidInput == 0 && *x >=1 && *x <= 3 && *y <= -1 && *y >= -3 && Board[-(*y) - 1][*x - 1] == 0) // x, y in valid range and box in board array is empty
+                {
+                    return 0;
+                }
+
+            printf("This is an invalid input!\n");
+            attempts++;
+            if (attempts >= 3)
+                {
+                    printf("Error: You have made too many attempts to select a valid box\n");
+                    return 1;
+                }
+        }
 }
