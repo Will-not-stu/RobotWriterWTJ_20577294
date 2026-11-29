@@ -229,5 +229,5 @@ void FreeShapeData(Shape **shapes, int *numShapes)
             free(*shapes);                                  // free the shapes
         }
     *shapes = NULL;                                 // Set all data to NULL to start again fresh
-    *numShapes = NULL;                              // numShapes could have a value without *shapes having anything in  
+    *numShapes = 0;                              // numShapes could have a value without *shapes having anything in  
 }
