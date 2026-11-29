@@ -54,3 +54,43 @@ void GridDrawing(float GridSize, float BoxSize)
         }
 
 }
+
+void DrawShape(const Point *TransformedPoints, int NumPoints)
+{
+    int i, PreviousPenState = 0;            // By denoting the previous penstate you are able to send the pen up or down commands accordingly
+    char buffer [100];
+
+/* Loop through each transformed stroke to send it the robot */
+    for (i = 0; i < NumPoints; i++)
+        {
+        /* Determine whether or not to send a comman to change the pen state */
+            if (TransformedPoints[i].penState != PreviousPenState)
+                {
+                    if (TransformedPoints[i].penState == 1)
+                        {
+                            sprintf(buffer, "S1000\n");
+                        }
+                    else
+                        {
+                            sprintf(buffer, "S0\n");
+                        }
+                    SendCommands(buffer);
+                    PreviousPenState = TransformedPoints[i].penState;       // Now that penstate has been used it can be set to the previous state for the next loop
+                }
+        /* Send over current penstate and stroke data [i] to the robot */
+            if (TransformedPoints[i].penState == 0)
+                {
+                    sprintf(buffer, "G0 X%.3f Y%.3f\n", TransformedPoints[i].x, TransformedPoints[i].y);
+                }
+            else
+                {
+                    sprintf(buffer, "G1 X%.3f Y%.3f\n", TransformedPoints[i].x, TransformedPoints[i].y);
+                }
+            SendCommands(buffer);
+        }
+
+/* Return the pen to the origin before the next players turn */
+    sprintf(buffer, "S0");
+    sprintf(buffer, "G0 X0 Y0");                    
+
+}

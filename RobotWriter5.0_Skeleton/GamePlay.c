@@ -3,6 +3,7 @@
 #include <time.h>
 
 #include "GamePlay.h"
+#include "Drawing.h"
 
 int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, const float ScaleFactor [2], const float offsetX [2], const float offsetY [2], const float Xmin [2], const float Ymax [2])
 {
@@ -46,7 +47,7 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
             
             /* Transform coordinates of the current players shape, according to their selected coordinates */
             Point *TransformedPoints = NULL;
-            int NumPoints = shapes[PlayerShapes[CurrentPlayer - 1]].numPoints;
+            int NumPoints = shapes[PlayerShapes[CurrentPlayer - 1]].numPoints;    // NumPoints is number of points of TRANSFORMED shape to distinguish from numPoints
             TransformedPoints = calloc(NumPoints, sizeof(Point));                         
                                                                         
             if (TransformedPoints == NULL)
@@ -58,7 +59,10 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
             TransformCoord(&shapes[PlayerShapes[CurrentPlayer - 1]], TransformedPoints, BoxSize, ScaleFactor[CurrentPlayer - 1], offsetX[CurrentPlayer - 1], offsetY[CurrentPlayer - 1], Xmin[CurrentPlayer - 1], Ymax[CurrentPlayer - 1], x, y);
 
             /* Draw the shape */
-            
+            DrawShape(TransformedPoints, NumPoints);
+            free(TransformedPoints);                        // Free the memory allocated for transformed points so that it can be reallocated for the 
+            TransformedPoints = NULL;                       // Reset pointer back to pointing at nothing
+
             /* Update the board array and increment numTurns */
             Board[-(y) - 1][x - 1] = CurrentPlayer;
             numTurns++;
