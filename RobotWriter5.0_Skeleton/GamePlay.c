@@ -15,7 +15,7 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
 
 /* Display grid coordinate system */
     printf("The grid coordinate system is shown below:\n\n");
-    for (y = -1; y >= -3; y--)                                  // Grid goes from -1 to -3 in the y direction
+    for (y = 3; y >= 1; y--)                                  // Grid goes from -1 to -3 in the y direction
         {
             for (x = 1; x <= 3; x++)
                 {
@@ -26,13 +26,12 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
                         }
                 }
             printf("\n");
-            if (y > -3)
+            if (y > 1)
                 {
                     printf("-------+-------+-------\n");        // Horizontal grid border formatting
                 }
         }
     printf("Please enter your co-ordinates in the format: x y\n");
-    printf("It is inportant to note that the y-co-ordinate is negative, please include the negative!\n");
     printf("You will be given 3 attempts to select a valid box\n");
 
 /* Game loop setup 9 turns for a full game and 5 turns minimum until a winner can be checked for */
@@ -47,7 +46,7 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
             
             /* Transform coordinates of the current players shape, according to their selected coordinates */
             Point *TransformedPoints = NULL;
-            int NumPoints = shapes[PlayerShapes[CurrentPlayer - 1]].numPoints;    // NumPoints is number of points of TRANSFORMED shape to distinguish from numPoints
+            int NumPoints = shapes[PlayerShapes[CurrentPlayer - 1]].numPoints + 1;    // NumPoints is number of points of TRANSFORMED shape to distinguish from numPoints
             TransformedPoints = calloc(NumPoints, sizeof(Point));                         
                                                                         
             if (TransformedPoints == NULL)
@@ -64,11 +63,14 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
             TransformedPoints = NULL;                       // Reset pointer back to pointing at nothing
 
             /* Update the board array and increment numTurns */
-            Board[-(y) - 1][x - 1] = CurrentPlayer;
+            Board[3 - y][x - 1] = CurrentPlayer;
             numTurns++;
 
             /* If numTurns >=5 then check for winner begins */
-
+            if (numTurns >= 5)
+                {
+                    
+                }
             /* If a winner is returned draw the winning line */
 
             /* Switch player */
@@ -102,7 +104,7 @@ int ValidateMove(const int Board[3][3], int CurrentPlayer, int *x, int *y)
                         }
                 }
                     
-            if (Result == 2 && InvalidInput == 0 && *x >=1 && *x <= 3 && *y <= -1 && *y >= -3 && Board[-(*y) - 1][*x - 1] == 0) // x, y in valid range and box in board array is empty
+            if (Result == 2 && InvalidInput == 0 && *x >=1 && *x <= 3 && *y <= 3 && *y >= 1 && Board[3 - *y][*x - 1] == 0) // x, y in valid range and box in board array is empty
                 {
                     return 0;
                 }
@@ -119,7 +121,7 @@ int ValidateMove(const int Board[3][3], int CurrentPlayer, int *x, int *y)
 
 void TransformCoord(const Shape *shape, Point *TransformedPoints, float BoxSize, const float ScaleFactor, const float offsetX, const float offsetY, const float Xmin, const float Ymax, int x, int y)
 {
-    int Column = x - 1, Row = -y - 1, i;
+    int Column = x - 1, Row = 3 - y, i;
     float BoxOriginX, BoxOriginY, BoundedOriginX, BoundedOriginY;
 
 /* Find the top left coordinate of the selected box */
@@ -130,16 +132,21 @@ void TransformCoord(const Shape *shape, Point *TransformedPoints, float BoxSize,
     BoundedOriginX = BoxOriginX + offsetX;
     BoundedOriginY = BoxOriginY - offsetY;
 
+/* Find the (0,0) starting origin of the shape stroke data */
+    TransformedPoints[0].x = BoundedOriginX * ScaleFactor - Xmin;               // All this does is if the first stroke data has the pen down then it doesnt start drawing from the grids 0,0
+    TransformedPoints[0].y = BoundedOriginY * ScaleFactor - Ymax;
+    TransformedPoints[0].penState = 0;
+
 /* Instigate a for loop to store each new coordinate in a temporary array */
     for(i = 0; i < shape->numPoints; i++)
         {
             /* Transform the x-coordinate of the current stroke data */
-            TransformedPoints[i].x = BoundedOriginX + ScaleFactor*(shape->points[i].x - Xmin);
+            TransformedPoints[i + 1].x = BoundedOriginX + ScaleFactor*(shape->points[i].x - Xmin);          // i+1 as we now have an extra coordinate at the start
 
             /* Transform the y-coordinate of the current stroke data */
-            TransformedPoints[i].y = BoundedOriginY + ScaleFactor*(shape->points[i].y - Ymax);
+            TransformedPoints[i + 1].y = BoundedOriginY + ScaleFactor*(shape->points[i].y - Ymax);
 
             /* Retain the original PenState as this does not change */
-            TransformedPoints[i].penState = shape->points[i].penState;
+            TransformedPoints[i + 1].penState = shape->points[i].penState;
         }
 }

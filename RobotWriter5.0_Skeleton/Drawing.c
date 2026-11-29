@@ -89,8 +89,11 @@ void DrawShape(const Point *TransformedPoints, int NumPoints)
             SendCommands(buffer);
         }
 
-/* Return the pen to the origin before the next players turn */
-    sprintf(buffer, "S0");
-    sprintf(buffer, "G0 X0 Y0");                    
+/* Return the pen to the raised state, no real need to return to the origin after every shape only at the end of the program */
+    if (PreviousPenState == 1)
+        {
+            sprintf(buffer, "S0\n");
+            SendCommands(buffer);
+        }             
 
 }

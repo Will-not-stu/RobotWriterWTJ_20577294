@@ -5,7 +5,7 @@
 int ShapeSelection(Shape *shapes, int numShapes, int *player1Shape, int *player2Shape)
 {
     int i, j;
-    int selection, attempts, InvalidInput, Result, character;
+    int selection, attempts = 0, InvalidInput, Result, character;
 /* Display list of shapes */
     printf("A list of shapes will be presented to each player.\n Please select the corresponding number of the shape you would like to select.\nYou will each get 3 turns at selecting a valid shape.\n");
     for (i = 1; i <= 2; i++)
@@ -70,7 +70,7 @@ int ShapeSelection(Shape *shapes, int numShapes, int *player1Shape, int *player2
 int GridSizeSelection(float *GridSize)
 {
     float InputSize;                    // Temp variable to validate the users input, stops the GridSzie being changed
-    int InvalidInput, Result, character, attempts;
+    int InvalidInput, Result, character, attempts = 0;
 
 /* Setting out the GridSizeSelection rules */
     printf("The grid you will be playing on is square in dimensions.\n");
