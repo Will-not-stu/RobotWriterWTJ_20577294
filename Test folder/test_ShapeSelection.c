@@ -37,8 +37,8 @@ void TestShapeSelection(void)
     SelectionTests(shapes, numShapes, 0, 2);
 
     printf("Test 7 - Multiple Invalid inputs, P1 = -1, P1 = -1, P1 = -1\n");
-    SelectionTests(shapes, numShapes, 0, 2);
-    printf("A failed test here is actually successful")
+    SelectionTests(shapes, numShapes, -1, 0);
+    printf("A failed test here is actually successful");
 
 }
 

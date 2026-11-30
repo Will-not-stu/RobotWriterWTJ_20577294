@@ -16,12 +16,12 @@ Player 2, please select your shape:
 4. HEXAGON
 5. CUSTOM_SHAPE
 Selection: 
-2
-Test FAILED
+3
+Test PASSED
 Expected player 1's shape: 0
 Actual player 1's selected shape: 0
 Expected player 2's shape: 2
-Actual player 2's selected shape: 1
+Actual player 2's selected shape: 2
 
 Test 2 - Below the range shape index selection, P1 = -1, P1 = 1 P2 = 2
 A list of shapes will be presented to each player.
@@ -162,3 +162,30 @@ Expected player 1's shape: 0
 Actual player 1's selected shape: 0
 Expected player 2's shape: 2
 Actual player 2's selected shape: 2
+
+Test 7 - Multiple Invalid inputs, P1 = -1, P1 = -1, P1 = -1
+A list of shapes will be presented to each player.
+ Please select the corresponding number of the shape you would like to select.
+You will each get 3 turns at selecting a valid shape.
+Player 1, please select your shape:
+1. SQUARE
+2. CIRCLE
+3. STAR
+4. HEXAGON
+5. CUSTOM_SHAPE
+Selection: 
+-1
+This is an invalid input!
+Selection: 
+-1
+This is an invalid input!
+Selection: 
+-1
+This is an invalid input!
+Error: You have made too many attempts to select a valid shape
+Test FAILED
+Expected player 1's shape: 0
+Actual player 1's selected shape: -1
+Expected player 2's shape: 2
+Actual player 2's selected shape: -1
+A failed test here is actually successful
