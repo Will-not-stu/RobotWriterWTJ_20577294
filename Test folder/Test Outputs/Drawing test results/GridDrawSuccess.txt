@@ -1,0 +1,28 @@
+The grid you will be playing on is square in dimensions.
+The allowable range of sizes is 30 to 100 [mm] inclusive.
+Please input your grid size in [mm] and within the allowable range.
+You will be given 3 attempts to correctly input the grid size before the game ends.
+Please enter a valid grid size in [mm]:
+30
+Success: Grid size was selected successfully
+About to wake up the robot
+The robot is now ready to draw
+G1 X0 Y0 F1000
+M3
+S0
+G0 X0 Y-10.000
+S1000
+G1 X30.000 Y-10.000
+S0
+G0 X0 Y-20.000
+S1000
+G1 X30.000 Y-20.000
+S0
+G0 X10.000 Y0
+S1000
+G1 X10.000 Y-30.000
+S0
+G0 X20.000 Y0
+S1000
+G1 X20.000 Y-30.000
+S0

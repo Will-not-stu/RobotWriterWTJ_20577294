@@ -65,6 +65,7 @@ int ShapeSelection(Shape *shapes, int numShapes, int *player1Shape, int *player2
                 }
         }
     return 0;
+    
 }
 
 int GridSizeSelection(float *GridSize)
