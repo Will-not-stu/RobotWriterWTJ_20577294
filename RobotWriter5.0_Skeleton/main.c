@@ -9,6 +9,7 @@
 #include "ShapeData.h"
 #include "GameSetup.h"
 #include "Drawing.h"
+#include "GamePlay.h"
 
 #define bdrate 115200               /* 115200 baud */
 
@@ -97,62 +98,29 @@ int main()
     sprintf(buffer, "S0");
     sprintf(buffer, "G0 X0 Y0");                    // Return pen to the origin
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* Play game function to control the flow of the game */
+    int GameResult = PlayGame(shapes, PlayerShapes, BoxSize, ScaleFactor, offsetX, offsetY, Xmin, Ymax);
+    if (GameResult != 0)
+        {
+            printf("Error: There was an issue during the game\n");
+            printf("The robot will now reset if you would like to try playing again, remove and replace the paper\n");
+        }
+        
+/* As stated in the brief return the pen to the grid origin */
+    sprintf(buffer, "S0\n");
+    SendCommands(buffer);
+    sprintf(buffer, "G0 X0 YO\n");
+    SendCommands(buffer);
 
     // Before we exit the program we need to close the COM port
     CloseRS232Port();
     printf("Com port now closed\n");
+    
+/* A final check to make sure all memory has been freed */
+    FreeShapeData(&shapes, &numShapes);
 
-    return (0);
+/* GameResult is returned here to make sure main is not cancelled before robot is reset */
+    return (GameResult);
 }
 
 // Send the data to the robot - note in 'PC' mode you need to hit space twice

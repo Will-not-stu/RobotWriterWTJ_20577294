@@ -263,7 +263,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="NaL4Cc4tjYxVBj1t7QOc" name="Page 2 - Parser program: &quot;ReadShapesFIle()&quot;">
-        <mxGraphModel dx="3827" dy="1923" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="3818" dy="1924" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="KQEHrokUuqws-vQtbxAv-0"/>
                 <mxCell id="KQEHrokUuqws-vQtbxAv-1" parent="KQEHrokUuqws-vQtbxAv-0"/>
@@ -633,7 +633,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="UTMJYjwtiHHUL0sCb3F0" name="Page 3 - Scaling factor program: ScaleShape()">
-        <mxGraphModel dx="2868" dy="1853" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1677" dy="759" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="G23vsVLfZVSdxe_LUo4K-0"/>
                 <mxCell id="G23vsVLfZVSdxe_LUo4K-1" parent="G23vsVLfZVSdxe_LUo4K-0"/>
@@ -921,7 +921,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="rjD_v-2eaCkl2cjC4969" name="Page 4 - Coordinate transformation program: TransformCoord()">
-        <mxGraphModel dx="2377" dy="1370" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1039" dy="955" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="J6qLzHWVNRUTtbs3K-tI-0"/>
                 <mxCell id="J6qLzHWVNRUTtbs3K-tI-1" parent="J6qLzHWVNRUTtbs3K-tI-0"/>
@@ -1017,7 +1017,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="MdXLyN1tSvU-4y3U4qcR" name="Page 5 - Controlling turns program: PlayGame()">
-        <mxGraphModel dx="1090" dy="628" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="927" dy="851" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="8Bl6LD121jNSff_yD_Ch-0"/>
                 <mxCell id="8Bl6LD121jNSff_yD_Ch-1" parent="8Bl6LD121jNSff_yD_Ch-0"/>

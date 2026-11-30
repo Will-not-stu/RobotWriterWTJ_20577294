@@ -8,6 +8,7 @@
 int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, const float ScaleFactor [2], const float offsetX [2], const float offsetY [2], const float Xmin [2], const float Ymax [2])
 {
     int Board [3][3] = {0}, numTurns = 0, x, y; // x, y stores grid coordinates of the box selected by the current player
+    int StartRow, EndRow, StartColumn, EndColumn;
     srand(time(NULL));                                              // Initialises the rand function with a seed, the seed time(NULL) means the same sequence of random numbers generated is not the same every time
 
 /* Establish which player goes first using a random number generator to avoid more user input validation */
@@ -69,11 +70,21 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
             /* If numTurns >=5 then check for winner begins */
             if (numTurns >= 5)
                 {
-                    
+                    if(CheckForWinner(Board, CurrentPlayer, &StartRow, &StartColumn, &EndRow, &EndColumn) == 1)        // i.e. a winner is found
+                        {
+                            /* Implement Draw winning line */
+                            DrawWinningLine(BoxSize, StartRow, StartColumn, EndRow, EndColumn);
+                            return 0;
+                        }
+                    if (numTurns == 9)
+                        {
+                            printf("Draw: No winner was found in the 9 turns of the game\n");
+                            printf("Shake hands and if you want to play again remember to remove the paper\n");
+                        }
                 }
-            /* If a winner is returned draw the winning line */
 
             /* Switch player */
+            printf("Player %d's turn over, switching to Player %'s turn", CurrentPlayer, 3 - CurrentPlayer);
             CurrentPlayer = 3 - CurrentPlayer;                                           // 3-2 = 1 and 3-1 = 2 so will always switch to the next player
         }
     return 0;
@@ -149,4 +160,50 @@ void TransformCoord(const Shape *shape, Point *TransformedPoints, float BoxSize,
             /* Retain the original PenState as this does not change */
             TransformedPoints[i + 1].penState = shape->points[i].penState;
         }
+}
+
+int CheckForWinner(const int Board [3][3], int CurrentPlayer, int *StartRow, int *StartColumn, int *EndRow, int *EndColumn)
+{
+    int i;
+
+    for (i = 0; i <=2; i++)
+        {
+        /* Check rows for a winner */
+            if (Board[i][0] == CurrentPlayer && Board[i][1] == CurrentPlayer && Board[i][2] == CurrentPlayer)
+                {
+                    /* Store winning coordinates */
+                    *StartRow = i, *EndRow = i, *StartColumn = 0, *EndColumn = 2;
+                    printf("Success: Player %d has completed 3 in a row on row %d and is the winner!!\n", CurrentPlayer, i);
+                    return 1;
+                }
+            
+        /* Check columns for a winner */
+             else if (Board[0][i] == CurrentPlayer && Board[1][i] == CurrentPlayer && Board[2][i] == CurrentPlayer)
+                {
+                    /* Store winning coordinates */
+                    *StartRow = 0, *EndRow = 2, *StartColumn = i, *EndColumn = i;
+                    printf("Success: Player %d has completed 3 in a row down column %d and is the winner!!\n", CurrentPlayer, i);
+                    return 1;
+                }
+        }
+    
+    /* Check leading diagonal for a winner outside of for loop as the diagonals are fixed combinations */
+    if (Board[0][0] == CurrentPlayer && Board[1][1] == CurrentPlayer && Board[2][2] == CurrentPlayer)
+        {
+            /* Store winning coordinates */
+            *StartRow = 0, *EndRow = 2, *StartColumn = 0, *EndColumn = 2;
+            printf("Success: Player %d has completed 3 in a row on the leading diagonal and is the winner!!\n", CurrentPlayer);
+            return 1;
+        }
+    
+    /* Check alternate diagonal for a winner */
+    if (Board[0][2] == CurrentPlayer && Board[1][1] == CurrentPlayer && Board[2][1] == CurrentPlayer)
+        {
+            /* Store winning coordinates */
+            *StartRow = 0, *EndRow = 2, *StartColumn = 2, *EndColumn = 0;
+            printf("Success: Player %d has completed 3 in a row on the alternate diagonal and is the winner!!\n", CurrentPlayer);
+            return 1;
+        }
+    
+    return 0;               // 0 means no winner, a draw will now be detected outside of check for winner after all 9 turns have happened
 }

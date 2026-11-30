@@ -97,3 +97,36 @@ void DrawShape(const Point *TransformedPoints, int NumPoints)
         }             
 
 }
+
+void DrawWinningLine(float BoxSize, int StartRow, int StartColumn, int EndRow, int EndColumn)
+{
+    float StartX, StartY, EndX, EndY;
+    char buffer [100];
+
+/* Identify start and end coordinates of winning line, this assumes the winning line starts and ends in the middle of the boxes */
+    StartX = (StartColumn + 0.5f) * BoxSize;
+    StartY = (-StartRow + 0.5f) * BoxSize;
+    EndX = (EndColumn + 0.5f) * BoxSize;
+    EndY = (-EndRow + 0.5f) * BoxSize;
+
+/* Send the Gcode instructions, no loop required as one singular line */
+    /* Ensure pen is raised */
+    sprintf(buffer, "S0\n");
+    SendCommands(buffer);
+
+    /* Move to the starting coordinates of the winning line */
+    sprintf(buffer, "G0 X%.3f Y%.3f\n", StartX, StartY);
+    SendCommands(buffer);
+
+    /* Lower the pen */
+    sprintf(buffer, "S1000\n");
+    SendCommands(buffer);
+
+    /* Move to the end of the winning line */
+    sprintf(buffer, "G1 X%.3f Y%.3f\n", EndX, EndY);
+    SendCommands(buffer);
+
+    /* Raise the pen just to make sure when returning to the origin it doesn't draw a line */
+    sprintf(buffer, "S0\n");
+    SendCommands(buffer);
+}
