@@ -105,63 +105,12 @@ int main()
             printf("Error: There was an issue during the game\n");
             printf("The robot will now reset if you would like to try playing again, remove and replace the paper\n");
         }
+        
 /* As stated in the brief return the pen to the grid origin */
     sprintf(buffer, "S0\n");
     SendCommands(buffer);
     sprintf(buffer, "G0 X0 YO\n");
     SendCommands(buffer);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     // Before we exit the program we need to close the COM port
     CloseRS232Port();
