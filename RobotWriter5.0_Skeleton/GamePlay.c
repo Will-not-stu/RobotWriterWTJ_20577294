@@ -73,7 +73,7 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
                     if(CheckForWinner(Board, CurrentPlayer, &StartRow, &StartColumn, &EndRow, &EndColumn) == 1)        // i.e. a winner is found
                         {
                             /* Implement Draw winning line */
-
+                            DrawWinningLine(BoxSize, StartRow, StartColumn, EndRow, EndColumn);
                             return 0;
                         }
                     if (numTurns == 9)

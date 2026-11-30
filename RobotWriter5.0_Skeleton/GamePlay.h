@@ -8,4 +8,5 @@ int ValidateMove(const int Board [3][3], int CurrentPlayer, int *x, int *y);
 void TransformCoord(const Shape *shape, Point *TransformedPoints, float BoxSize, const float ScaleFactor, const float offsetX, const float offsetY, const float Xmin, const float Ymax, int x, int y);
 int CheckForWinner(const int Board [3][3], int CurrentPlayer, int *StartRow, int *StartColumn, int *EndRow, int *EndColumn);
 
+
 #endif
