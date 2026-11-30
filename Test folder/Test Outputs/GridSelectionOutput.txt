@@ -1,0 +1,75 @@
+Test 1 - Valid grid selection, size = 35
+The grid you will be playing on is square in dimensions.
+The allowable range of sizes is 30 to 100 [mm] inclusive.
+Please input your grid size in [mm] and within the allowable range.
+You will be given 3 attempts to correctly input the grid size before the game ends.
+Please enter a valid grid size in [mm]:
+35
+Success: Grid size was selected successfully
+Test PASSED
+Expected grid size = 35.000000
+Actual grid size = 35.000000
+
+Test 2 - Below allowed range grid selection, size = 29, size = 30
+The grid you will be playing on is square in dimensions.
+The allowable range of sizes is 30 to 100 [mm] inclusive.
+Please input your grid size in [mm] and within the allowable range.
+You will be given 3 attempts to correctly input the grid size before the game ends.
+Please enter a valid grid size in [mm]:
+29
+This is an invalid input!
+Please enter a valid grid size in [mm]:
+30
+Success: Grid size was selected successfully
+Test PASSED
+Expected grid size = 30.000000
+Actual grid size = 30.000000
+
+Test 3 - Above allowed range grid selection, size = 101, size = 30
+The grid you will be playing on is square in dimensions.
+The allowable range of sizes is 30 to 100 [mm] inclusive.
+Please input your grid size in [mm] and within the allowable range.
+You will be given 3 attempts to correctly input the grid size before the game ends.
+Please enter a valid grid size in [mm]:
+101
+This is an invalid input!
+Please enter a valid grid size in [mm]:
+30
+Success: Grid size was selected successfully
+Test PASSED
+Expected grid size = 30.000000
+Actual grid size = 30.000000
+
+Test 4 - Invalid grid selection, size = abc, size = 30
+The grid you will be playing on is square in dimensions.
+The allowable range of sizes is 30 to 100 [mm] inclusive.
+Please input your grid size in [mm] and within the allowable range.
+You will be given 3 attempts to correctly input the grid size before the game ends.
+Please enter a valid grid size in [mm]:
+abc
+This is an invalid input!
+Please enter a valid grid size in [mm]:
+30
+Success: Grid size was selected successfully
+Test PASSED
+Expected grid size = 30.000000
+Actual grid size = 30.000000
+
+Test 5 - Valid grid selection, size = 0, size = 0, size = 0
+The grid you will be playing on is square in dimensions.
+The allowable range of sizes is 30 to 100 [mm] inclusive.
+Please input your grid size in [mm] and within the allowable range.
+You will be given 3 attempts to correctly input the grid size before the game ends.
+Please enter a valid grid size in [mm]:
+0
+This is an invalid input!
+Please enter a valid grid size in [mm]:
+0
+This is an invalid input!
+Please enter a valid grid size in [mm]:
+0
+This is an invalid input!
+Error: You have made too many attempts to select a valid grid sizeTest FAILED
+Expected grid size = 0.000000
+Actual grid size = 0.000000
+A failed test here is actually successful
