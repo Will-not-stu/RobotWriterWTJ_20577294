@@ -6,77 +6,68 @@
 #include "serial.h"
 
 /* Student written functions*/
-#include "ReadShapesFile.h"
-
+#include "ShapeData.h"
+#include "GameSetup.h"
+#include "Drawing.h"
 
 #define bdrate 115200               /* 115200 baud */
 
-void SendCommands (char *buffer );
-
 int main()
 {
-    const char *FileName = "ShapeStrokeData.txt"; // const char * is a pointer to read-only data, so the string literal cannot be modified
+    const char *FileName = "ShapeStrokeData.txt"; // const char * is a pointer to read-only data, so the string literally cannot be modified
     Shape *shapes = NULL;           // Pointer to an array of Shape structures, no memory allocated yet, so nothing to point to
     int numShapes = 0;              // Number of shapes read from the file
 
+/* Read the shape data file */
     int ReadFile = ReadShapesFile(FileName, &shapes, &numShapes);
-        if (ReadFile != 1)
+        if (ReadFile != 0)
         {
             printf("Error: Unable to load shapes file, error specified above!\n");
             return 1;
         }
     
-    
+/* Identify players and their shapes */
+    int player1Shape = -1, player2Shape = -1;             // -1 shows that players have not selected a shape, 0 is an array index
+    if (ShapeSelection(shapes, numShapes, &player1Shape, &player2Shape) != 0)
+        {
+            printf("Error: There was an issue when the players were selecting their shapes");
+            FreeShapeData(&shapes, &numShapes);
+            return 1;
+        }
+    int PlayerShapes [2] = {player1Shape, player2Shape};  
 
+/* Selection of the size of the playing grid */
+    float GridSize;
+    if (GridSizeSelection(&GridSize) != 0)
+        {
+            printf("Error: There was an issue when the grid size was being selected");
+            FreeShapeData(&shapes, &numShapes);
+            return 1;
+        }
 
+/* Shapes to be scaled according to the grid size */
+    float BoxSize = GridSize/3.0f;          // 3.0f affirms that 3 is a float
+    float ScaleFactor [2], offsetX [2], offsetY [2], Xmin [2], Ymax [2]; // array of 2 as each players shape might be of different bounding dimensions
+    int i;
+    /* Loop for each players shape to be scaled */
+    for (i = 0; i < 2; i++)                                             // Need to be aware of array indexing starting at 2
+        {
+            if (ShapeScale(BoxSize, &shapes[PlayerShapes[i]], &ScaleFactor[i], &offsetX[i], &offsetY[i], &Xmin[i], &Ymax[i]) != 0)
+                {
+                    printf("Error: There was an issue with the scaling of player %d's shape", i + 1);
+                    FreeShapeData(&shapes, &numShapes);
+                    return 1;
+                }
+        }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    char buffer[100];
- 
+/* Start up the robot before any drawing occurs */
+    char buffer [100];
     // If we cannot open the port then give up immediatly
     if ( CanRS232PortBeOpened() == -1 )
     {
-        printf ("\nUnable to open the COM port (specified in serial.h) ");
-        exit (0);
+        printf("Error: Unable to open the COM port\n");
+        FreeShapeData(&shapes, &numShapes);
+        return 1;
     }
 
     // Time to wake up the robot
@@ -101,26 +92,61 @@ int main()
     sprintf (buffer, "S0\n");
     SendCommands(buffer);
 
-    // These are sample commands to draw out some information - these are the ones you will be generating.
-    sprintf (buffer, "G0 X-13.41849 Y0.000\n");
-    SendCommands(buffer);
-    sprintf (buffer, "S1000\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G1 X-13.41849 Y-4.28041\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G1 X-13.41849 Y0.0000\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G1 X-13.41089 Y4.28041\n");
-    SendCommands(buffer);
-    sprintf (buffer, "S0\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G0 X-7.17524 Y0\n");
-    SendCommands(buffer);
-    sprintf (buffer, "S1000\n");
-    SendCommands(buffer);
-    sprintf (buffer, "G0 X0 Y0\n");
-    SendCommands(buffer);
-    
+/* Draw the grid */
+    GridDrawing(GridSize, BoxSize);
+    sprintf(buffer, "S0");
+    sprintf(buffer, "G0 X0 Y0");                    // Return pen to the origin
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // Before we exit the program we need to close the COM port
     CloseRS232Port();

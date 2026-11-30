@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="vuZ1LLGyJDVz9IR7F7mY" name="Page 1 - Main Program: &quot;main()&quot;">
-        <mxGraphModel dx="905" dy="1681" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="2079" dy="3009" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -263,7 +263,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="NaL4Cc4tjYxVBj1t7QOc" name="Page 2 - Parser program: &quot;ReadShapesFIle()&quot;">
-        <mxGraphModel dx="2016" dy="753" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="3827" dy="1923" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="KQEHrokUuqws-vQtbxAv-0"/>
                 <mxCell id="KQEHrokUuqws-vQtbxAv-1" parent="KQEHrokUuqws-vQtbxAv-0"/>
@@ -633,7 +633,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="UTMJYjwtiHHUL0sCb3F0" name="Page 3 - Scaling factor program: ScaleShape()">
-        <mxGraphModel dx="3652" dy="1614" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="2868" dy="1853" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="G23vsVLfZVSdxe_LUo4K-0"/>
                 <mxCell id="G23vsVLfZVSdxe_LUo4K-1" parent="G23vsVLfZVSdxe_LUo4K-0"/>
