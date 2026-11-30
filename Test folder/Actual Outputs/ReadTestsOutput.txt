@@ -1,0 +1,52 @@
+Success: File header read correctly
+Success: Stroke data for SQUARE read successfully!
+Success: Stroke data for INVERTED_TRIANGLE read successfully!
+Success: Stroke data for STAR read successfully!
+Success: Stroke data for RIGHT_ANGLE_TRIANGLE read successfully!
+Success: Stroke data for CROSS read successfully!
+Success: File was opened, data was read and data was stored all successfully
+Expected number of shapes is 5
+Actual number of shapes = 5
+Valid file test PASSED
+
+Error: Empty file or file reading failure
+Wrong filename test PASSED
+
+Error: Empty file or file reading failure
+Empty file test PASSED
+
+Error: File header is of an incorrect format
+Wrong header test PASSED
+
+Success: File header read correctly
+Success: Stroke data for SQUARE read successfully!
+Success: Stroke data for INVERTED_TRIANGLE read successfully!
+Success: Stroke data for STAR read successfully!
+Success: Stroke data for RIGHT_ANGLE_TRIANGLE read successfully!
+Success: Stroke data for CROSS read successfully!
+Success: Stroke data for CUSTOM_SHAPE read successfully!
+Success: File was opened, data was read and data was stored all successfully
+Expected number of shapes is 6
+Actual number of shapes = 6
+Custom shape test PASSED
+
+Success: File header read correctly
+Error: Invalid y co-ordinate in shape SQUARE, point 1
+Invalid coordinate test PASSED
+
+Success: File header read correctly
+Error: Invalid pen state in shape SQUARE, point 1.
+Invalid pen state test PASSED
+
+Success: File header read correctly
+Error: Invalid x co-ordinate in shape SQUARE, point 5
+Wrong number of points test PASSED
+
+Success: File header read correctly
+Success: Stroke data for SQUARE read successfully!
+Success: Stroke data for INVERTED_TRIANGLE read successfully!
+Success: Stroke data for STAR read successfully!
+Success: Stroke data for RIGHT_ANGLE_TRIANGLE read successfully!
+Success: Stroke data for CROSS read successfully!
+Error: No shape data or file reading failure
+Wrong number of shapes test PASSED
