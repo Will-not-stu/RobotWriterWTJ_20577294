@@ -84,7 +84,7 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
                 }
 
             /* Switch player */
-            printf("Player %d's turn over, switching to Player %'s turn", CurrentPlayer, 3 - CurrentPlayer);
+            printf("Player %d's turn over, switching to Player %d's turn", CurrentPlayer, 3 - CurrentPlayer);
             CurrentPlayer = 3 - CurrentPlayer;                                           // 3-2 = 1 and 3-1 = 2 so will always switch to the next player
         }
     return 0;

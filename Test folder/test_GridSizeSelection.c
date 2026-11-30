@@ -1,7 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include "../RobotWriter5.0_Skeleton/ShapeData.h"
 #include "../RobotWriter5.0_Skeleton/GameSetup.h"
 
 void SelectionTests(float ExpectedGrid);
