@@ -52,8 +52,9 @@ int main()
     float BoxSize = GridSize/3.0f;          // 3.0f affirms that 3 is a float
     float ScaleFactor [2], offsetX [2], offsetY [2], Xmin [2], Ymax [2]; // array of 2 as each players shape might be of different bounding dimensions
     int i;
+    
     /* Loop for each players shape to be scaled */
-    for (i = 0; i < 2; i++)                                             // Need to be aware of array indexing starting at 2
+    for (i = 0; i < 2; i++)                                             
         {
             if (ShapeScale(BoxSize, &shapes[PlayerShapes[i]], &ScaleFactor[i], &offsetX[i], &offsetY[i], &Xmin[i], &Ymax[i]) != 0)
                 {
@@ -97,12 +98,13 @@ int main()
 
 /* Draw the grid */
     GridDrawing(GridSize, BoxSize);
-    sprintf(buffer, "S0");
+    sprintf(buffer, "S0\n");
     SendCommands(buffer);
-    sprintf(buffer, "G0 X0 Y0");                    // Return pen to the origin
+    sprintf(buffer, "G0 X0 Y0\n");                    // Return pen to the origin
     SendCommands(buffer);
 
 /* Play game function to control the flow of the game */
+    printf("The game will now begin\n");
     int GameResult = PlayGame(shapes, PlayerShapes, BoxSize, ScaleFactor, offsetX, offsetY, Xmin, Ymax);
     if (GameResult != 0)
         {
@@ -110,7 +112,10 @@ int main()
             printf("GAME OVER\n");
             printf("The robot will now reset if you would like to try playing again, remove and replace the paper\n");
         }
-        
+    else
+        {
+            printf("Success: GAME OVER\n");
+        }
 /* As stated in the brief return the pen to the grid origin */
     sprintf(buffer, "S0\n");
     SendCommands(buffer);
@@ -126,7 +131,6 @@ int main()
     printf("Success: All shape data has now been successfully released into the abyss\n");
 
 /* GameResult is returned here to make sure main is not cancelled before robot is reset */
-    printf("Success: GAME OVER\n");
     return (GameResult);
 }
 

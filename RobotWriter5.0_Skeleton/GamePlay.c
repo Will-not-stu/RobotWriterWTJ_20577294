@@ -13,7 +13,7 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
 
 /* Establish which player goes first using a random number generator to avoid more user input validation */
     int CurrentPlayer = (rand() %2) + 1;                             // Randomly generates either 0 or 1 then adds 1 to make sure it is either player 1 or player 2
-    printf("Player %s will go first\n", CurrentPlayer);
+    printf("Player %d will go first\n", CurrentPlayer);
 
 /* Display grid coordinate system */
     printf("The grid coordinate system is shown below:\n\n");
@@ -68,7 +68,7 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
             Board[3 - y][x - 1] = CurrentPlayer;
             numTurns++;
 
-            printf("After %d turns the board currently looks like this:\n");
+            printf("After %d turns the board currently looks like this:\n", numTurns);
             for (i = 0; i < 3; i++)
                 {
                     for (j = 0; j < 3; j++)
@@ -89,7 +89,7 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
                     printf("\n");
                     if (i < 2)
                         {
-                            printf("--+--+--");                      // Horizontal grid lines
+                            printf("---+---+---\n");                      // Horizontal grid lines
                         }
                 }
 

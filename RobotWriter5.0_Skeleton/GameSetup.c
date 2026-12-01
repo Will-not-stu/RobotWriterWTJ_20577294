@@ -109,7 +109,7 @@ int GridSizeSelection(float *GridSize)
             attempts++;
             if (attempts >= 3)
                 {
-                    printf("Error: You have made too many attempts to select a valid grid size");
+                    printf("Error: You have made too many attempts to select a valid grid size\n");
                     return 1;
                 }
         }
