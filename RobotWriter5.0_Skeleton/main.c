@@ -52,7 +52,7 @@ int main()
     float BoxSize = GridSize/3.0f;          // 3.0f affirms that 3 is a float
     float ScaleFactor [2], offsetX [2], offsetY [2], Xmin [2], Ymax [2]; // array of 2 as each players shape might be of different bounding dimensions
     int i;
-    
+
     /* Loop for each players shape to be scaled */
     for (i = 0; i < 2; i++)                                             
         {
@@ -114,7 +114,7 @@ int main()
         }
     else
         {
-            printf("Success: GAME OVER\n");
+            printf("Success: GAME OVER, the system will now reset if you would like to play again\n");
         }
 /* As stated in the brief return the pen to the grid origin */
     sprintf(buffer, "S0\n");

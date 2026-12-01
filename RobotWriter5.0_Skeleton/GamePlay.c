@@ -16,10 +16,11 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
     printf("Player %d will go first\n", CurrentPlayer);
 
 /* Display grid coordinate system */
+    printf("The grid coordinates are set out as (x, y)/n");
     printf("The grid coordinate system is shown below:\n\n");
-    for (x = 1; x <= 3; x++)                                  // Grid goes from -1 to -3 in the y direction
+    for (y = 3; y >= 1; y--)                                  // According to the brief, bottom left of the grid = 1,1 and top right = 3,3
         {
-            for (y = 3; y >= 1; y--)
+            for (x = 1; x <= 3; x++)
                 {
                     printf(" (%d,%d) ", x, y);                  // Displays coordinate of the box in the box
                     if (x < 3)
