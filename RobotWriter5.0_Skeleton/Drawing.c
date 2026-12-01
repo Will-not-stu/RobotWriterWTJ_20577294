@@ -105,9 +105,9 @@ void DrawWinningLine(float BoxSize, int StartRow, int StartColumn, int EndRow, i
 
 /* Identify start and end coordinates of winning line, this assumes the winning line starts and ends in the middle of the boxes */
     StartX = (StartColumn + 0.5f) * BoxSize;
-    StartY = (-StartRow + 0.5f) * BoxSize;
+    StartY = -(StartRow + 0.5f) * BoxSize;
     EndX = (EndColumn + 0.5f) * BoxSize;
-    EndY = (-EndRow + 0.5f) * BoxSize;
+    EndY = -(EndRow + 0.5f) * BoxSize;
 
 /* Send the Gcode instructions, no loop required as one singular line */
     /* Ensure pen is raised */

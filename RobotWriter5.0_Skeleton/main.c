@@ -11,7 +11,6 @@
 #include "Drawing.h"
 #include "GamePlay.h"
 
-#define bdrate 115200               /* 115200 baud */
 
 int main()
 {
@@ -26,7 +25,8 @@ int main()
             printf("Error: Unable to load shapes file, error specified above!\n");
             return 1;
         }
-    
+    printf("Success: %d shapes loaded from %s\n", numShapes, FileName);
+
 /* Identify players and their shapes */
     int player1Shape = -1, player2Shape = -1;             // -1 shows that players have not selected a shape, 0 is an array index
     if (ShapeSelection(shapes, numShapes, &player1Shape, &player2Shape) != 0)
@@ -36,6 +36,8 @@ int main()
             return 1;
         }
     int PlayerShapes [2] = {player1Shape, player2Shape};  
+    printf("Player 1 has selected: %s\n", shapes[player1Shape].shapeName);
+    printf("Player 2 has selected: %s\n", shapes[player2Shape].shapeName);
 
 /* Selection of the size of the playing grid */
     float GridSize;
@@ -96,20 +98,23 @@ int main()
 /* Draw the grid */
     GridDrawing(GridSize, BoxSize);
     sprintf(buffer, "S0");
+    SendCommands(buffer);
     sprintf(buffer, "G0 X0 Y0");                    // Return pen to the origin
+    SendCommands(buffer);
 
 /* Play game function to control the flow of the game */
     int GameResult = PlayGame(shapes, PlayerShapes, BoxSize, ScaleFactor, offsetX, offsetY, Xmin, Ymax);
     if (GameResult != 0)
         {
             printf("Error: There was an issue during the game\n");
+            printf("GAME OVER\n");
             printf("The robot will now reset if you would like to try playing again, remove and replace the paper\n");
         }
         
 /* As stated in the brief return the pen to the grid origin */
     sprintf(buffer, "S0\n");
     SendCommands(buffer);
-    sprintf(buffer, "G0 X0 YO\n");
+    sprintf(buffer, "G0 X0 Y0\n");
     SendCommands(buffer);
 
     // Before we exit the program we need to close the COM port
@@ -118,8 +123,10 @@ int main()
     
 /* A final check to make sure all memory has been freed */
     FreeShapeData(&shapes, &numShapes);
+    printf("Success: All shape data has now been successfully released into the abyss\n");
 
 /* GameResult is returned here to make sure main is not cancelled before robot is reset */
+    printf("Success: GAME OVER\n");
     return (GameResult);
 }
 

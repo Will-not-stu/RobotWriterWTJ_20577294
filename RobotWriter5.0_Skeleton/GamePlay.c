@@ -8,11 +8,12 @@
 int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, const float ScaleFactor [2], const float offsetX [2], const float offsetY [2], const float Xmin [2], const float Ymax [2])
 {
     int Board [3][3] = {0}, numTurns = 0, x, y; // x, y stores grid coordinates of the box selected by the current player
-    int StartRow, EndRow, StartColumn, EndColumn;
+    int StartRow, EndRow, StartColumn, EndColumn, i, j;
     srand(time(NULL));                                              // Initialises the rand function with a seed, the seed time(NULL) means the same sequence of random numbers generated is not the same every time
 
 /* Establish which player goes first using a random number generator to avoid more user input validation */
     int CurrentPlayer = (rand() %2) + 1;                             // Randomly generates either 0 or 1 then adds 1 to make sure it is either player 1 or player 2
+    printf("Player %s will go first\n", CurrentPlayer);
 
 /* Display grid coordinate system */
     printf("The grid coordinate system is shown below:\n\n");
@@ -63,9 +64,34 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
             free(TransformedPoints);                        // Free the memory allocated for transformed points so that it can be reallocated for the 
             TransformedPoints = NULL;                       // Reset pointer back to pointing at nothing
 
-            /* Update the board array and increment numTurns */
+            /* Update the board array and increment numTurns then display the current board */
             Board[3 - y][x - 1] = CurrentPlayer;
             numTurns++;
+
+            printf("After %d turns the board currently looks like this:\n");
+            for (i = 0; i < 3; i++)
+                {
+                    for (j = 0; j < 3; j++)
+                        {
+                            if (Board[i][j] == 0)
+                                {
+                                    printf(" . ");                  // . indicates a square not selected, neater than 0 or o
+                                }
+                            else
+                                {
+                                    printf(" %d ", Board[i][j]);
+                                }
+                            if (j < 2)
+                                {
+                                    printf("|");                    // Vertical grid line
+                                }
+                        }
+                    printf("\n");
+                    if (i < 2)
+                        {
+                            printf("--+--+--");                      // Horizontal grid lines
+                        }
+                }
 
             /* If numTurns >=5 then check for winner begins */
             if (numTurns >= 5)
@@ -80,11 +106,12 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
                         {
                             printf("Draw: No winner was found in the 9 turns of the game\n");
                             printf("Shake hands and if you want to play again remember to remove the paper\n");
+                            return 0;
                         }
                 }
 
             /* Switch player */
-            printf("Player %d's turn over, switching to Player %d's turn", CurrentPlayer, 3 - CurrentPlayer);
+            printf("Player %d's turn over, switching to Player %d's turn\n", CurrentPlayer, 3 - CurrentPlayer);
             CurrentPlayer = 3 - CurrentPlayer;                                           // 3-2 = 1 and 3-1 = 2 so will always switch to the next player
         }
     return 0;
@@ -146,8 +173,8 @@ void TransformCoord(const Shape *shape, Point *TransformedPoints, float BoxSize,
     BoundedOriginY = BoxOriginY - offsetY;
 
 /* Find the (0,0) starting origin of the shape stroke data */
-    TransformedPoints[0].x = BoundedOriginX * ScaleFactor - Xmin;               // All this does is if the first stroke data has the pen down then it doesnt start drawing from the grids 0,0
-    TransformedPoints[0].y = BoundedOriginY * ScaleFactor - Ymax;
+    TransformedPoints[0].x = BoundedOriginX - ScaleFactor * Xmin;               // All this does is if the first stroke data has the pen down then it doesnt start drawing from the grids 0,0
+    TransformedPoints[0].y = BoundedOriginY - ScaleFactor * Ymax;
     TransformedPoints[0].penState = 0;
 
 /* Instigate a for loop to store each new coordinate in a temporary array */
@@ -175,7 +202,7 @@ int CheckForWinner(const int Board [3][3], int CurrentPlayer, int *StartRow, int
                 {
                     /* Store winning coordinates */
                     *StartRow = i, *EndRow = i, *StartColumn = 0, *EndColumn = 2;
-                    printf("Success: Player %d has completed 3 in a row on row %d and is the winner!!\n", CurrentPlayer, i);
+                    printf("Success: Player %d has completed 3 in a row on row %d and is the winner!!\n", CurrentPlayer, 3 - i);
                     return 1;
                 }
             
@@ -184,7 +211,7 @@ int CheckForWinner(const int Board [3][3], int CurrentPlayer, int *StartRow, int
                 {
                     /* Store winning coordinates */
                     *StartRow = 0, *EndRow = 2, *StartColumn = i, *EndColumn = i;
-                    printf("Success: Player %d has completed 3 in a row down column %d and is the winner!!\n", CurrentPlayer, i);
+                    printf("Success: Player %d has completed 3 in a row down column %d and is the winner!!\n", CurrentPlayer, i + 1);
                     return 1;
                 }
         }
@@ -199,7 +226,7 @@ int CheckForWinner(const int Board [3][3], int CurrentPlayer, int *StartRow, int
         }
     
     /* Check alternate diagonal for a winner */
-    if (Board[0][2] == CurrentPlayer && Board[1][1] == CurrentPlayer && Board[2][1] == CurrentPlayer)
+    if (Board[0][2] == CurrentPlayer && Board[1][1] == CurrentPlayer && Board[2][0] == CurrentPlayer)
         {
             /* Store winning coordinates */
             *StartRow = 0, *EndRow = 2, *StartColumn = 2, *EndColumn = 0;

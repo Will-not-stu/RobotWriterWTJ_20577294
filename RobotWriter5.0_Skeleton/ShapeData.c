@@ -52,7 +52,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // ** a
             fclose(file);
             return 1;
         }
-    if (*numShapes < 1)
+    if (*numShapes < 2)                                                 // 2 shapes are required to play tic tac toe
         {
             printf("Error: There is an invalid number of shapes in this file\n");
             fclose(file);
@@ -103,7 +103,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // ** a
                 }
 
 /* Check that there is enough points to draw a shape not a line */
-            if ((*shapes)[i].numPoints < 3)
+            if ((*shapes)[i].numPoints < 3)                                                         // Invalid stroke data will get caught later on by ShapeScale and TransformCoord
                 {
                     printf("Error: There is not a sufficient amount of points to draw a shape\n");
                     FreeShapeData(shapes, numShapes);
@@ -112,7 +112,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // ** a
                 }
 
  /* Allocating an array for the stroke data with numPoint indexes the size of the Point structure */           
-            (*shapes)[i].points = calloc((*shapes)[i].numPoints, sizeof(Point));     // Code is grey due to Point not being defined in the header file
+            (*shapes)[i].points = calloc((*shapes)[i].numPoints, sizeof(Point));     
             if((*shapes)[i].points == NULL)
                 {
                     printf("Error: Stroke data memory allocation failed for the %s", (*shapes)[i].shapeName);
@@ -197,19 +197,13 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // ** a
         if (ferror(file))                                       // Returns "1" if there has been an error reading the file
         {
             printf("Error: File reading error has occurred!\n");
-            FreeShapeData(shapes, numShapes);                                      // Could just implement a free memory function
+            FreeShapeData(shapes, numShapes);                                      
             fclose(file);
             return 1;
         }
 
-fclose(file);
-printf("Success: File was opened, data was read and data was stored all successfully\n");
-
-/*
-4. Create the FreeShapes() function.
-5. Implement memory cleanup for every error condition.
-7. Test the complete function
-*/
+    fclose(file);
+    printf("Success: File was opened, data was read and data was stored all successfully\n");
 
     return 0; // Return 0 to indicate success
 }
