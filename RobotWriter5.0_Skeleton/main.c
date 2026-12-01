@@ -31,7 +31,7 @@ int main()
     int player1Shape = -1, player2Shape = -1;             // -1 shows that players have not selected a shape, 0 is an array index
     if (ShapeSelection(shapes, numShapes, &player1Shape, &player2Shape) != 0)
         {
-            printf("Error: There was an issue when the players were selecting their shapes");
+            printf("Error: There was an issue when the players were selecting their shapes\n");
             FreeShapeData(&shapes, &numShapes);
             return 1;
         }
@@ -43,7 +43,7 @@ int main()
     float GridSize;
     if (GridSizeSelection(&GridSize) != 0)
         {
-            printf("Error: There was an issue when the grid size was being selected");
+            printf("Error: There was an issue when the grid size was being selected\n");
             FreeShapeData(&shapes, &numShapes);
             return 1;
         }
@@ -58,7 +58,7 @@ int main()
         {
             if (ShapeScale(BoxSize, &shapes[PlayerShapes[i]], &ScaleFactor[i], &offsetX[i], &offsetY[i], &Xmin[i], &Ymax[i]) != 0)
                 {
-                    printf("Error: There was an issue with the scaling of player %d's shape", i + 1);
+                    printf("Error: There was an issue with the scaling of player %d's shape\n", i + 1);
                     FreeShapeData(&shapes, &numShapes);
                     return 1;
                 }
@@ -110,7 +110,7 @@ int main()
         {
             printf("Error: There was an issue during the game\n");
             printf("GAME OVER\n");
-            printf("The robot will now reset if you would like to try playing again, remove and replace the paper\n");
+            printf("The robot will now reset if you would like to try playing again\n");
         }
     else
         {
@@ -129,7 +129,7 @@ int main()
 /* A final check to make sure all memory has been freed */
     FreeShapeData(&shapes, &numShapes);
     printf("Success: All shape data has now been successfully released into the abyss\n");
-
+    printf("If you would like to play again please remove and replace the paper\n");
 /* GameResult is returned here to make sure main is not cancelled before robot is reset */
     return (GameResult);
 }

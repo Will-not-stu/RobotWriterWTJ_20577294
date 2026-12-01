@@ -115,7 +115,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // ** a
             (*shapes)[i].points = calloc((*shapes)[i].numPoints, sizeof(Point));     
             if((*shapes)[i].points == NULL)
                 {
-                    printf("Error: Stroke data memory allocation failed for the %s", (*shapes)[i].shapeName);
+                    printf("Error: Stroke data memory allocation failed for the %s\n", (*shapes)[i].shapeName);
                     FreeShapeData(shapes, numShapes);
                     fclose(file);
                     return 1;

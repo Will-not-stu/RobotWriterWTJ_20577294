@@ -159,7 +159,7 @@ int ShapeScale(float BoxSize, const Shape *shape, float *ScaleFactor, float *off
 /* Check that bounding dimensions are non-0*/
     if (Width <=0 || Height <= 0)
         {
-            printf("Error: The bounding dimensions of the shape are invalid");
+            printf("Error: The bounding dimensions of the shape are invalid\n");
             return 1;
         }
 
