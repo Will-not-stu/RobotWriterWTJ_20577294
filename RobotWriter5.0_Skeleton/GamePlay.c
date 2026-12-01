@@ -17,9 +17,9 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
 
 /* Display grid coordinate system */
     printf("The grid coordinate system is shown below:\n\n");
-    for (y = 3; y >= 1; y--)                                  // Grid goes from -1 to -3 in the y direction
+    for (x = 1; x <= 3; x++)                                  // Grid goes from -1 to -3 in the y direction
         {
-            for (x = 1; x <= 3; x++)
+            for (y = 3; y >= 1; y--)
                 {
                     printf(" (%d,%d) ", x, y);                  // Displays coordinate of the box in the box
                     if (x < 3)
