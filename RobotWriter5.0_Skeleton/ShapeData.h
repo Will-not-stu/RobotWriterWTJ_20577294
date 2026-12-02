@@ -14,6 +14,11 @@
         Point *points;              // Pointer to a dynamically allocated array of Point structures
     } Shape;
     
+
+    /* Reads, validates and dynamically stores shape data from a text file, 0 is returned on success and 1 is returned on failure */
     int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes); // Function prototype
+
+    /* Releases all dynamically allocated shape and stroke data, resetting the shape pointer and shape count */
     void FreeShapeData(Shape **shapes, int *numShapes);
+    
 #endif

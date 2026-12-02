@@ -1,3 +1,14 @@
+/* File: Drawing.c
+* Author: William Jenner
+* 
+* Source file description:
+*   Generates and outputs g code instructions for drawing the playing grid,
+*   each players transformed shape and the final winning line, should a  
+*   winner be detected. The pen positioning and pen state changes are    
+*   handled within loops to ensure intended geometry is drawn.
+*/
+
+
 #include <stdio.h>
 
 #include "Drawing.h"
@@ -8,7 +19,7 @@ void GridDrawing(float GridSize, float BoxSize)
     char buffer [100];                                  // Temporary storage of G-code instructions
     int i;
     float Y, X;
-
+    
 /* Draw horizontal grid lines */
     for (i = 1; i <= 2; i++)
         {

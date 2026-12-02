@@ -1,3 +1,12 @@
+/* File: main.c
+* Author: William Jenner
+* 
+* Source file description:
+*   Controls the overall program, co-ordinates the shape data extraction, the game setup, the robot waking up,
+*   the game logic loop and any file and memory cleanup. All error handling is appropriately handled between 
+*   various files and allows for appropriate program termination.   
+*/
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <conio.h>
@@ -14,43 +23,45 @@
 
 int main()
 {
-    const char *FileName = "ShapeStrokeData.txt"; // const char * is a pointer to read-only data, so the string literally cannot be modified
-    Shape *shapes = NULL;           // Pointer to an array of Shape structures, no memory allocated yet, so nothing to point to
+    const char *FileName = "ShapeStrokeData.txt"; // Path to the shape stroke data file
+    Shape *shapes = NULL;           // Pointer to the dynamically allocated array of shapes
     int numShapes = 0;              // Number of shapes read from the file
 
 /* Read the shape data file */
     int ReadFile = ReadShapesFile(FileName, &shapes, &numShapes);
         if (ReadFile != 0)
         {
-            printf("Error: Unable to load shapes file, error specified above!\n");
             return 1;
         }
-    printf("Success: %d shapes loaded from %s\n", numShapes, FileName);
+
+    printf("Success: %d shapes loaded from %s\n\n", numShapes, FileName);
+    Sleep(1500);
+    printf("The game setup will now commence\n");
 
 /* Identify players and their shapes */
-    int player1Shape = -1, player2Shape = -1;             // -1 shows that players have not selected a shape, 0 is an array index
+    int player1Shape = -1, player2Shape = -1;             // -1 shows that no shape has been selected
     if (ShapeSelection(shapes, numShapes, &player1Shape, &player2Shape) != 0)
         {
-            printf("Error: There was an issue when the players were selecting their shapes\n");
             FreeShapeData(&shapes, &numShapes);
             return 1;
         }
+
     int PlayerShapes [2] = {player1Shape, player2Shape};  
     printf("Player 1 has selected: %s\n", shapes[player1Shape].shapeName);
-    printf("Player 2 has selected: %s\n", shapes[player2Shape].shapeName);
+    printf("Player 2 has selected: %s\n\n", shapes[player2Shape].shapeName);
+    Sleep(500);
 
 /* Selection of the size of the playing grid */
     float GridSize;
     if (GridSizeSelection(&GridSize) != 0)
         {
-            printf("Error: There was an issue when the grid size was being selected\n");
             FreeShapeData(&shapes, &numShapes);
             return 1;
         }
 
 /* Shapes to be scaled according to the grid size */
-    float BoxSize = GridSize/3.0f;          // 3.0f affirms that 3 is a float
-    float ScaleFactor [2], offsetX [2], offsetY [2], Xmin [2], Ymax [2]; // array of 2 as each players shape might be of different bounding dimensions
+    float BoxSize = GridSize/3.0f;          // Calculate the side length of each grid square
+    float ScaleFactor [2], offsetX [2], offsetY [2], Xmin [2], Ymax [2];    // Arrays to store independent scaling and centering parameters for each player
     int i;
 
     /* Loop for each players shape to be scaled */
@@ -58,7 +69,6 @@ int main()
         {
             if (ShapeScale(BoxSize, &shapes[PlayerShapes[i]], &ScaleFactor[i], &offsetX[i], &offsetY[i], &Xmin[i], &Ymax[i]) != 0)
                 {
-                    printf("Error: There was an issue with the scaling of player %d's shape\n", i + 1);
                     FreeShapeData(&shapes, &numShapes);
                     return 1;
                 }
@@ -70,12 +80,13 @@ int main()
     if ( CanRS232PortBeOpened() == -1 )
     {
         printf("Error: Unable to open the COM port\n");
+        printf("Please check that the robot is on and you have the correct COM port number\n");
         FreeShapeData(&shapes, &numShapes);
         return 1;
     }
 
     // Time to wake up the robot
-    printf ("\nAbout to wake up the robot\n");
+    printf ("\nAbout to wake up the robot");
 
     // We do this by sending a new-line
     sprintf (buffer, "\n");
@@ -86,7 +97,7 @@ int main()
     // This is a special case - we wait  until we see a dollar ($)
     WaitForDollar();
 
-    printf ("\nThe robot is now ready to draw\n");
+    printf ("The robot is now ready to draw\n");
 
     //These commands get the robot into 'ready to draw mode' and need to be sent before any writing commands
     sprintf (buffer, "G1 X0 Y0 F1000\n");
@@ -95,8 +106,10 @@ int main()
     SendCommands(buffer);
     sprintf (buffer, "S0\n");
     SendCommands(buffer);
+    Sleep(500);
 
 /* Draw the grid */
+    printf("\nThe grid is now being drawn\n");
     GridDrawing(GridSize, BoxSize);
     sprintf(buffer, "S0\n");
     SendCommands(buffer);
@@ -104,18 +117,24 @@ int main()
     SendCommands(buffer);
 
 /* Play game function to control the flow of the game */
+    Sleep(500);
     printf("The game will now begin\n");
+    Sleep(500);
     int GameResult = PlayGame(shapes, PlayerShapes, BoxSize, ScaleFactor, offsetX, offsetY, Xmin, Ymax);
+    Sleep(500);
+
     if (GameResult != 0)
         {
-            printf("Error: There was an issue during the game\n");
-            printf("GAME OVER\n");
-            printf("The robot will now reset if you would like to try playing again\n");
+            printf("Error: GAME OVER\n");
         }
     else
         {
             printf("Success: GAME OVER, the system will now reset if you would like to play again\n");
         }
+    
+    printf("The robot will now reset!");
+    Sleep(1000);
+
 /* As stated in the brief return the pen to the grid origin */
     sprintf(buffer, "S0\n");
     SendCommands(buffer);
@@ -124,13 +143,14 @@ int main()
 
     // Before we exit the program we need to close the COM port
     CloseRS232Port();
-    printf("Com port now closed\n");
+    printf("Com port now closed\n\n");
     
-/* A final check to make sure all memory has been freed */
+/* Release all dynamically allocated memory */
     FreeShapeData(&shapes, &numShapes);
-    printf("Success: All shape data has now been successfully released into the abyss\n");
-    printf("If you would like to play again please remove and replace the paper\n");
-/* GameResult is returned here to make sure main is not cancelled before robot is reset */
+    printf("Success: All shape data has now been successfully released into the abyss\n\n");
+    printf("If you would like to play again please remove and replace the paper\n\n");
+
+/* Return the GamePlay() status after robot has reset and memory cleanup */
     return (GameResult);
 }
 
