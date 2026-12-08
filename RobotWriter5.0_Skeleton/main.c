@@ -120,7 +120,7 @@ int main()
     Sleep(500);
     /* Small animation for user engagement */
     printf("Initialising gameplay");
-    for (int i =0; i < 3; i++)
+    for (i =0; i < 3; i++)
         {
             Sleep(300);
             printf(".");

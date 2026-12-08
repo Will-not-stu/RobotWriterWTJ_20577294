@@ -4,6 +4,7 @@ void TestGridSelection(void);
 void TestValidateMove(void);
 void TestCheckForWinner(void);
 void TestShapeScale(void);
+void TransformCoord(void);
 
 void SendCommands(char *buffer)                 // Dummy function for testing purposes
 {
@@ -18,6 +19,8 @@ int main(void)
     //TestGridSelection();
     //TestValidateMove();
     //TestCheckForWinner();
-    TestShapeScale();
+    //TestShapeScale();
+    //PlayGame function tested in actual main, outputs retained within the test folder
+    TestTransformCoord();
     return 0;
 }
