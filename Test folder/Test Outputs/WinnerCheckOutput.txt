@@ -1,0 +1,27 @@
+Test 1: Horizontal winning line
+
+[SUCCESS]: Player 1 has completed 3 in a row on row 3 and is the winner!!
+
+Test PASSED
+
+Test 2: Vertical winning line
+
+[SUCCESS]: Player 1 has completed 3 in a row down column 1 and is the winner!!
+
+Test PASSED
+
+Test 3: Leading diagonal winning line
+
+[SUCCESS]: Player 1 has completed 3 in a row on the leading diagonal and is the winner!!
+
+Test PASSED
+
+Test 4: Alternate diagonal winning line
+
+[SUCCESS]: Player 1 has completed 3 in a row on the alternate diagonal and is the winner!!
+
+Test PASSED
+
+Test 5: Draw
+
+Test PASSED

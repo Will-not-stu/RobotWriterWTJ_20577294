@@ -1,0 +1,23 @@
+Test 1: Square
+Test PASSED
+
+Test 2: Wide rectangle
+Test PASSED
+
+Test 3: Tall rectangle
+Test PASSED
+
+Test 4: 0 width
+[ERROR]: The bounding dimensions of 'SQUARE' are 0
+Width: 0.000 and Height: 16.000
+Test PASSED
+
+Test 5: 0 height
+[ERROR]: The bounding dimensions of 'SQUARE' are 0
+Width: 16.000 and Height: 0.000
+Test PASSED
+
+Test 6: 0 dimensions
+[ERROR]: The bounding dimensions of 'SQUARE' are 0
+Width: 0.000 and Height: 0.000
+Test PASSED

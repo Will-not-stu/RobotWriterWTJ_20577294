@@ -1,0 +1,556 @@
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+[SUCCESS]: Stroke data for SQUARE read successfully!
+[SUCCESS]: Stroke data for INVERTED_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for STAR read successfully!
+[SUCCESS]: Stroke data for RIGHT_ANGLE_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for CROSS read successfully!
+[SUCCESS]: Stroke data for CUSTOM_SHAPE read successfully!
+[SUCCESS]: File was opened, data was read and data was stored all successfully
+[SUCCESS]: 6 shapes loaded from ShapeStrokeData.txt
+
+The game setup will now commence
+A list of shapes will be presented to each player.
+Please select the corresponding number of the shape you would like to select.
+You will each get 3 turns at selecting a valid shape.
+
+Player 1, please select your shape:
+[1] SQUARE
+[2] INVERTED_TRIANGLE
+[3] STAR
+[4] RIGHT_ANGLE_TRIANGLE
+[5] CROSS
+[6] CUSTOM_SHAPE
+
+Selection:6
+
+Player 2, please select your shape:
+[1] SQUARE
+[2] INVERTED_TRIANGLE
+[3] STAR
+[4] RIGHT_ANGLE_TRIANGLE
+[5] CROSS
+
+Selection:3
+
+Player 1 has selected: CUSTOM_SHAPE
+Player 2 has selected: STAR
+
+The grid you will be playing on is square in dimensions.
+The allowable range of sizes is 30 to 100 [mm] inclusive.
+Please input your grid size in [mm] and within the allowable range.
+You will be given 3 attempts to correctly input the grid size before the game ends.
+
+Please enter a valid grid size in [mm]:50
+
+[SUCCESS]: Grid size was selected successfully
+
+About to wake up the robot
+ 
+The robot is now ready to draw
+G1 X0 Y0 F1000
+ 
+M3
+ 
+S0
+ 
+
+The grid is now being drawn
+G0 X0 Y-16.667
+ 
+S1000
+ 
+G1 X50.000 Y-16.667
+ 
+S0
+ 
+G0 X0 Y-33.333
+ 
+S1000
+ 
+G1 X50.000 Y-33.333
+ 
+S0
+ 
+G0 X16.667 Y0
+ 
+S1000
+ 
+G1 X16.667 Y-50.000
+ 
+S0
+ 
+G0 X33.333 Y0
+ 
+S1000
+ 
+G1 X33.333 Y-50.000
+ 
+S0
+ 
+S0
+ 
+G0 X0 Y0
+ 
+Initialising gameplay...
+[SUCCESS]: Game ready to play
+Player 2 will go first
+The grid coordinates are set out as (x, y)
+The grid coordinate system is shown below:
+
+ (1,3) | (2,3) | (3,3) 
+-------+-------+-------
+ (1,2) | (2,2) | (3,2) 
+-------+-------+-------
+ (1,1) | (2,1) | (3,1) 
+
+Please enter your co-ordinates in the format: x y
+You will be given 3 attempts to select a valid box
+
+Player 2 please enter your selected box co-ordinates 'x y': 3 3
+
+G0 X35.333 Y-14.667
+ 
+G0 X36.917 Y-13.083
+ 
+S1000
+ 
+G1 X46.417 Y-13.083
+ 
+G1 X46.417 Y-3.583
+ 
+G1 X36.917 Y-3.583
+ 
+G1 X36.917 Y-13.083
+ 
+S0
+ 
+G0 X41.667 Y-14.667
+ 
+S1000
+ 
+G1 X48.000 Y-8.333
+ 
+G1 X41.667 Y-2.000
+ 
+G1 X35.333 Y-8.333
+ 
+G1 X41.667 Y-14.667
+ 
+S0
+ 
+G0 X35.333 Y-14.667
+ 
+After 1 turns the board currently looks like this:
+
+ . | . | 2 
+---+---+---
+ . | . | . 
+---+---+---
+ . | . | . 
+
+Player 2's turn is over, switching to Player 1's turn
+
+Player 1 please enter your selected box co-ordinates 'x y': 2 1
+
+G0 X18.667 Y-46.733
+ 
+G0 X18.667 Y-45.467
+ 
+S1000
+ 
+G1 X18.667 Y-41.667
+ 
+G1 X19.933 Y-41.667
+ 
+G1 X19.933 Y-40.400
+ 
+G1 X21.200 Y-40.400
+ 
+G1 X21.200 Y-39.133
+ 
+G1 X22.467 Y-39.133
+ 
+G1 X22.467 Y-37.867
+ 
+G1 X21.200 Y-37.867
+ 
+G1 X21.200 Y-36.600
+ 
+G1 X22.467 Y-36.600
+ 
+G1 X22.467 Y-37.867
+ 
+G1 X23.733 Y-37.867
+ 
+G1 X23.733 Y-39.133
+ 
+G1 X26.267 Y-39.133
+ 
+G1 X26.267 Y-37.867
+ 
+G1 X27.533 Y-37.867
+ 
+G1 X27.533 Y-36.600
+ 
+G1 X28.800 Y-36.600
+ 
+G1 X28.800 Y-37.867
+ 
+G1 X27.533 Y-37.867
+ 
+G1 X27.533 Y-39.133
+ 
+G1 X28.800 Y-39.133
+ 
+G1 X28.800 Y-40.400
+ 
+G1 X30.067 Y-40.400
+ 
+G1 X30.067 Y-41.667
+ 
+G1 X31.333 Y-41.667
+ 
+G1 X31.333 Y-45.467
+ 
+G1 X30.067 Y-45.467
+ 
+G1 X30.067 Y-42.933
+ 
+G1 X28.800 Y-42.933
+ 
+G1 X28.800 Y-45.467
+ 
+G1 X27.533 Y-45.467
+ 
+G1 X27.533 Y-46.733
+ 
+G1 X26.267 Y-46.733
+ 
+G1 X26.267 Y-45.467
+ 
+G1 X27.533 Y-45.467
+ 
+G1 X27.533 Y-44.200
+ 
+G1 X22.467 Y-44.200
+ 
+G1 X22.467 Y-45.467
+ 
+G1 X23.733 Y-45.467
+ 
+G1 X23.733 Y-46.733
+ 
+G1 X22.467 Y-46.733
+ 
+G1 X22.467 Y-45.467
+ 
+G1 X21.200 Y-45.467
+ 
+G1 X21.200 Y-42.933
+ 
+G1 X19.933 Y-42.933
+ 
+G1 X19.933 Y-45.467
+ 
+G1 X18.667 Y-45.467
+ 
+S0
+ 
+G0 X22.467 Y-41.667
+ 
+S1000
+ 
+G1 X22.467 Y-40.400
+ 
+G1 X23.733 Y-40.400
+ 
+G1 X23.733 Y-41.667
+ 
+G1 X22.467 Y-41.667
+ 
+S0
+ 
+G0 X26.267 Y-41.667
+ 
+S1000
+ 
+G1 X26.267 Y-40.400
+ 
+G1 X27.533 Y-40.400
+ 
+G1 X27.533 Y-41.667
+ 
+G1 X26.267 Y-41.667
+ 
+S0
+ 
+G0 X18.667 Y-46.733
+ 
+After 2 turns the board currently looks like this:
+
+ . | . | 2 
+---+---+---
+ . | . | . 
+---+---+---
+ . | 1 | . 
+
+Player 1's turn is over, switching to Player 2's turn
+
+Player 2 please enter your selected box co-ordinates 'x y': 2 2
+
+G0 X18.667 Y-31.333
+ 
+G0 X20.250 Y-29.750
+ 
+S1000
+ 
+G1 X29.750 Y-29.750
+ 
+G1 X29.750 Y-20.250
+ 
+G1 X20.250 Y-20.250
+ 
+G1 X20.250 Y-29.750
+ 
+S0
+ 
+G0 X25.000 Y-31.333
+ 
+S1000
+ 
+G1 X31.333 Y-25.000
+ 
+G1 X25.000 Y-18.667
+ 
+G1 X18.667 Y-25.000
+ 
+G1 X25.000 Y-31.333
+ 
+S0
+ 
+G0 X18.667 Y-31.333
+ 
+After 3 turns the board currently looks like this:
+
+ . | . | 2 
+---+---+---
+ . | 2 | . 
+---+---+---
+ . | 1 | . 
+
+Player 2's turn is over, switching to Player 1's turn
+
+Player 1 please enter your selected box co-ordinates 'x y': 1 3
+
+G0 X2.000 Y-13.400
+ 
+G0 X2.000 Y-12.133
+ 
+S1000
+ 
+G1 X2.000 Y-8.333
+ 
+G1 X3.267 Y-8.333
+ 
+G1 X3.267 Y-7.067
+ 
+G1 X4.533 Y-7.067
+ 
+G1 X4.533 Y-5.800
+ 
+G1 X5.800 Y-5.800
+ 
+G1 X5.800 Y-4.533
+ 
+G1 X4.533 Y-4.533
+ 
+G1 X4.533 Y-3.267
+ 
+G1 X5.800 Y-3.267
+ 
+G1 X5.800 Y-4.533
+ 
+G1 X7.067 Y-4.533
+ 
+G1 X7.067 Y-5.800
+ 
+G1 X9.600 Y-5.800
+ 
+G1 X9.600 Y-4.533
+ 
+G1 X10.867 Y-4.533
+ 
+G1 X10.867 Y-3.267
+ 
+G1 X12.133 Y-3.267
+ 
+G1 X12.133 Y-4.533
+ 
+G1 X10.867 Y-4.533
+ 
+G1 X10.867 Y-5.800
+ 
+G1 X12.133 Y-5.800
+ 
+G1 X12.133 Y-7.067
+ 
+G1 X13.400 Y-7.067
+ 
+G1 X13.400 Y-8.333
+ 
+G1 X14.667 Y-8.333
+ 
+G1 X14.667 Y-12.133
+ 
+G1 X13.400 Y-12.133
+ 
+G1 X13.400 Y-9.600
+ 
+G1 X12.133 Y-9.600
+ 
+G1 X12.133 Y-12.133
+ 
+G1 X10.867 Y-12.133
+ 
+G1 X10.867 Y-13.400
+ 
+G1 X9.600 Y-13.400
+ 
+G1 X9.600 Y-12.133
+ 
+G1 X10.867 Y-12.133
+ 
+G1 X10.867 Y-10.867
+ 
+G1 X5.800 Y-10.867
+ 
+G1 X5.800 Y-12.133
+ 
+G1 X7.067 Y-12.133
+ 
+G1 X7.067 Y-13.400
+ 
+G1 X5.800 Y-13.400
+ 
+G1 X5.800 Y-12.133
+ 
+G1 X4.533 Y-12.133
+ 
+G1 X4.533 Y-9.600
+ 
+G1 X3.267 Y-9.600
+ 
+G1 X3.267 Y-12.133
+ 
+G1 X2.000 Y-12.133
+ 
+S0
+ 
+G0 X5.800 Y-8.333
+ 
+S1000
+ 
+G1 X5.800 Y-7.067
+ 
+G1 X7.067 Y-7.067
+ 
+G1 X7.067 Y-8.333
+ 
+G1 X5.800 Y-8.333
+ 
+S0
+ 
+G0 X9.600 Y-8.333
+ 
+S1000
+ 
+G1 X9.600 Y-7.067
+ 
+G1 X10.867 Y-7.067
+ 
+G1 X10.867 Y-8.333
+ 
+G1 X9.600 Y-8.333
+ 
+S0
+ 
+G0 X2.000 Y-13.400
+ 
+After 4 turns the board currently looks like this:
+
+ 1 | . | 2 
+---+---+---
+ . | 2 | . 
+---+---+---
+ . | 1 | . 
+
+Player 1's turn is over, switching to Player 2's turn
+
+Player 2 please enter your selected box co-ordinates 'x y': 1 1
+
+G0 X2.000 Y-48.000
+ 
+G0 X3.583 Y-46.417
+ 
+S1000
+ 
+G1 X13.083 Y-46.417
+ 
+G1 X13.083 Y-36.917
+ 
+G1 X3.583 Y-36.917
+ 
+G1 X3.583 Y-46.417
+ 
+S0
+ 
+G0 X8.333 Y-48.000
+ 
+S1000
+ 
+G1 X14.667 Y-41.667
+ 
+G1 X8.333 Y-35.333
+ 
+G1 X2.000 Y-41.667
+ 
+G1 X8.333 Y-48.000
+ 
+S0
+ 
+G0 X2.000 Y-48.000
+ 
+After 5 turns the board currently looks like this:
+
+ 1 | . | 2 
+---+---+---
+ . | 2 | . 
+---+---+---
+ 2 | 1 | . 
+
+[SUCCESS]: Player 2 has completed 3 in a row on the alternate diagonal and is the winner!!
+S0
+ 
+G0 X41.667 Y-8.333
+ 
+S1000
+ 
+G1 X8.333 Y-41.667
+ 
+S0
+ 
+[SUCCESS]: GAME OVER, the system will now reset if you would like to play again
+
+The robot will now reset!
+
+S0
+ 
+G0 X0 Y0
+ 
+Com port now closed
+
+[SUCCESS]: All shape data has now been successfully released into the abyss
+
+If you would like to play again please remove and replace the paper

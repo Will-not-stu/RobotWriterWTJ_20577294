@@ -36,7 +36,7 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
         {
             for (x = 1; x <= 3; x++)
                 {
-                    Sleep(250);
+                    Sleep(250);                             
                     printf(" (%d,%d) ", x, y);                  // Displays coordinate of the box in the box
                     if (x < 3)
                         {
@@ -70,7 +70,7 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
                                                                         
             if (TransformedPoints == NULL)
                 {
-                    printf("Error: Transformed shape memory allocation failed for player %d's shape: '%s'\n", CurrentPlayer, shapes->shapeName);
+                    printf("[ERROR]: Transformed shape memory allocation failed for player %d's shape: '%s'\n", CurrentPlayer, shapes->shapeName);
                     return 1;
                 }
 
@@ -151,7 +151,7 @@ int ValidateMove(const int Board[3][3], int CurrentPlayer, int *x, int *y)
 
             if(fgets(Input, sizeof(Input), stdin) == NULL)
                 {
-                    printf("Error: Unable to read player %d's co-ordinates\n", CurrentPlayer);
+                    printf("[ERROR]: Unable to read player %d's co-ordinates\n", CurrentPlayer);
                     return 1;
                 }
 
@@ -161,31 +161,31 @@ int ValidateMove(const int Board[3][3], int CurrentPlayer, int *x, int *y)
             /* Specific error checking of user input*/
             if (Result == EOF)                                              
                 {
-                    printf("Error: No co-ordinates entered\n");
+                    printf("[ERROR]: No co-ordinates entered\n");
                 }
             else if (Result == 0)
                 {
-                    printf("Error: Co-ordinates must be whole numbers\n");
+                    printf("[ERROR]: Co-ordinates must be whole numbers\n");
                 }
             else if (Result == 1)
                 {
-                    printf("Error: There is a missing or invalid y co-ordinate\n");
+                    printf("[ERROR]: There is a missing or invalid y co-ordinate\n");
                 }
             else if (Result > 2)
                 {
-                    printf("Error: Enter only 2 co-ordinates\n");
+                    printf("[ERROR]: Enter only 2 co-ordinates\n");
                 }
             else if (*x < 1 || *x > 3)
                 {
-                    printf("Error: The x co-ordinate (%d) must be between 1 and 3\n", *x);
+                    printf("[ERROR]: The x co-ordinate (%d) must be between 1 and 3\n", *x);
                 }
             else if (*y < 1 || *y > 3)
                 {
-                    printf("Error: The y co-ordinate (%d) must be between 1 and 3\n", *y);
+                    printf("[ERROR]: The y co-ordinate (%d) must be between 1 and 3\n", *y);
                 }
             else if (Board[3 - *y][*x - 1] != 0)
                 {
-                    printf("Error: Box (%d, %d) is occupied\n", *x, *y);
+                    printf("[ERROR]: Box (%d, %d) is occupied\n", *x, *y);
                 }
             else
                 {
@@ -198,7 +198,7 @@ int ValidateMove(const int Board[3][3], int CurrentPlayer, int *x, int *y)
 
             if (attempts >= 3)
                 {
-                    printf("Error: You have made too many attempts to select a valid box\n");
+                    printf("[ERROR]: You have made too many attempts to select a valid box\n");
                     return 1;
                 }
             
@@ -254,7 +254,7 @@ int CheckForWinner(const int Board [3][3], int CurrentPlayer, int *StartRow, int
                 {
                     /* Store winning coordinates */
                     *StartRow = i, *EndRow = i, *StartColumn = 0, *EndColumn = 2;
-                    printf("Success: Player %d has completed 3 in a row on row %d and is the winner!!\n\n", CurrentPlayer, 3 - i);
+                    printf("[SUCCESS]: Player %d has completed 3 in a row on row %d and is the winner!!\n\n", CurrentPlayer, 3 - i);
                     return 1;
                 }
             
@@ -263,7 +263,7 @@ int CheckForWinner(const int Board [3][3], int CurrentPlayer, int *StartRow, int
                 {
                     /* Store winning coordinates */
                     *StartRow = 0, *EndRow = 2, *StartColumn = i, *EndColumn = i;
-                    printf("Success: Player %d has completed 3 in a row down column %d and is the winner!!\n", CurrentPlayer, i + 1);
+                    printf("[SUCCESS]: Player %d has completed 3 in a row down column %d and is the winner!!\n\n", CurrentPlayer, i + 1);
                     return 1;
                 }
         }
@@ -273,7 +273,7 @@ int CheckForWinner(const int Board [3][3], int CurrentPlayer, int *StartRow, int
         {
             /* Store winning coordinates */
             *StartRow = 0, *EndRow = 2, *StartColumn = 0, *EndColumn = 2;
-            printf("Success: Player %d has completed 3 in a row on the leading diagonal and is the winner!!\n", CurrentPlayer);
+            printf("[SUCCESS]: Player %d has completed 3 in a row on the leading diagonal and is the winner!!\n\n", CurrentPlayer);
             return 1;
         }
     
@@ -282,7 +282,7 @@ int CheckForWinner(const int Board [3][3], int CurrentPlayer, int *StartRow, int
         {
             /* Store winning coordinates */
             *StartRow = 0, *EndRow = 2, *StartColumn = 2, *EndColumn = 0;
-            printf("Success: Player %d has completed 3 in a row on the alternate diagonal and is the winner!!\n", CurrentPlayer);
+            printf("[SUCCESS]: Player %d has completed 3 in a row on the alternate diagonal and is the winner!!\n\n", CurrentPlayer);
             return 1;
         }
     Sleep(1000);

@@ -28,7 +28,7 @@ int ShapeSelection(Shape *shapes, int numShapes, int *player1Shape, int *player2
     printf("Please select the corresponding number of the shape you would like to select.\n");
     Sleep(500);
     printf("You will each get 3 turns at selecting a valid shape.\n\n");
-    Sleep(5000);
+    Sleep(500);
 
     for (i = 1; i <= 2; i++)
         {
@@ -38,19 +38,20 @@ int ShapeSelection(Shape *shapes, int numShapes, int *player1Shape, int *player2
                     if (j != *player1Shape)                                     // Allows for previously selected shapes to be removed
                         {
                             Sleep(500);
-                            printf("%d. %s\n", j + 1, shapes[j].shapeName);
+                            printf("[%d] %s\n", j + 1, shapes[j].shapeName);
                         }
                 }
 
 /* Validate player selection */
             FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));            // Function from the windows.h library discards pending input before requesting a selection
+            while(1)
                 {
                 printf("\nSelection:");
                 fflush(stdout);                                                 // The previous printf statement must be displayed before the program looks for input.
 
                 if(fgets(Input, sizeof(Input), stdin) == NULL)                  // Read one input line so empty or incomplete entries can be rejected
                     {
-                        printf("Error: Unable to read shape selection\n");
+                        printf("[ERROR]: Unable to read shape selection\n");
                         return 1;
                     }
 
@@ -60,23 +61,23 @@ int ShapeSelection(Shape *shapes, int numShapes, int *player1Shape, int *player2
                 /* Specific error checking of user input*/
                 if (Result == EOF)                                             
                     {
-                        printf("Error: No selection entered\n");
+                        printf("[ERROR]: No selection entered\n");
                     }
                 else if (Result == 0)
                     {
-                        printf("Error: Enter a whole number\n");
+                        printf("[ERROR]: Enter a whole number\n");
                     }
                 else if (Result > 1)
                     {
-                        printf("Error: Enter only 1 whole number\n");
+                        printf("[ERROR]: Enter only 1 whole number\n");
                     }
                 else if (selection < 1 || selection > numShapes)
                     {
-                        printf("Error: Enter a valid selection between 1 and %d\n", numShapes);
+                        printf("[ERROR]: Enter a valid selection between 1 and %d\n", numShapes);
                     }
                 else if (selection - 1 == *player1Shape)
                     {
-                        printf("Error: This shape was already selected by player 1\n");
+                        printf("[ERROR]: This shape was already selected by player 1\n");
                     }
                 else
                     {
@@ -87,7 +88,7 @@ int ShapeSelection(Shape *shapes, int numShapes, int *player1Shape, int *player2
 
                 if (attempts >= 3)
                     {
-                        printf("Error: You have made too many attempts to select a valid shape\n");
+                        printf("[ERROR]: You have made too many attempts to select a valid shape\n");
                         return 1;
                     }
                 
@@ -123,7 +124,7 @@ int GridSizeSelection(float *GridSize)
     printf("Please input your grid size in [mm] and within the allowable range.\n");
     Sleep(1000);
     printf("You will be given 3 attempts to correctly input the grid size before the game ends.\n\n");
-    Sleep(3000);
+    Sleep(500);
 
 /* Validating user input */
     FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));
@@ -134,7 +135,7 @@ int GridSizeSelection(float *GridSize)
             
             if(fgets(Input, sizeof(Input), stdin) == NULL)
                 {
-                    printf("Error: Unable to read grid size selection\n");
+                    printf("[ERROR]: Unable to read grid size selection\n");
                     return 1;
                 }
 
@@ -144,23 +145,23 @@ int GridSizeSelection(float *GridSize)
             /* Specific error checking of user input*/
             if (Result == EOF)                                              
                 {
-                    printf("Error: No grid size entered\n");
+                    printf("[ERROR]: No grid size entered\n");
                 }
             else if (Result == 0)
                 {
-                    printf("Error: Enter a numerical grid size\n");
+                    printf("[ERROR]: Enter a numerical grid size\n");
                 }
             else if (Result > 1)
                 {
-                    printf("Error: Enter only 1 numerical value\n");
+                    printf("[ERROR]: Enter only 1 numerical value\n");
                 }
             else if (!isfinite(InputSize))
                 {
-                    printf("Error: Grid size must have a finite value\n");
+                    printf("[ERROR]: Grid size must have a finite value\n");
                 }
             else if (InputSize < 30.0f || InputSize > 100.0f)
                 {
-                    printf("Error: Grid size must be between 30 and 100 [mm]\n");
+                    printf("[ERROR]: Grid size must be between 30 and 100 [mm]\n");
                 }
             else
                 {
@@ -171,7 +172,7 @@ int GridSizeSelection(float *GridSize)
 
             if (attempts >= 3)
                 {
-                    printf("Error: You have made too many attempts to select a valid grid size\n");
+                    printf("[ERROR]: You have made too many attempts to select a valid grid size\n");
                     return 1;
                 }
 
@@ -179,7 +180,7 @@ int GridSizeSelection(float *GridSize)
         }
 
 /* All checks successfully completed */
-    printf("Success: Grid size was selected successfully\n");
+    printf("[SUCCESS]: Grid size was selected successfully\n");
     *GridSize = InputSize;
     return 0;
 }
@@ -223,7 +224,7 @@ int ShapeScale(float BoxSize, const Shape *shape, float *ScaleFactor, float *off
 /* Check that bounding dimensions are non-0 and not infinite*/
     if (Width <=0 || Height <= 0)
         {
-            printf("Error: The bounding dimensions of '%s' are 0\n", shape->shapeName);
+            printf("[ERROR]: The bounding dimensions of '%s' are 0\n", shape->shapeName);
             printf("Width: %.3f and Height: %.3f\n", Width, Height);
             return 1;
         }
@@ -234,7 +235,7 @@ int ShapeScale(float BoxSize, const Shape *shape, float *ScaleFactor, float *off
 /* Check that the scale factor is not infinite */
     if (!isfinite(*ScaleFactor))
         {
-            printf("Error: Scale factor for '%s' is infinite\n", shape->shapeName);
+            printf("[ERROR]: Scale factor for '%s' is infinite\n", shape->shapeName);
             return 1;
         }
 /* Determine padding offsets to centre the scaled shape within the selected box */

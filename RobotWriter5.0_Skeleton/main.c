@@ -34,8 +34,8 @@ int main()
             return 1;
         }
 
-    printf("Success: %d shapes loaded from %s\n\n", numShapes, FileName);
-    Sleep(1500);
+    printf("[SUCCESS]: %d shapes loaded from %s\n\n", numShapes, FileName);
+    Sleep(1500);                                                                // The sleep function is used throughout to create the effect of a classic computer loading frame by frame
     printf("The game setup will now commence\n");
 
 /* Identify players and their shapes */
@@ -79,7 +79,7 @@ int main()
     // If we cannot open the port then give up immediatly
     if ( CanRS232PortBeOpened() == -1 )
     {
-        printf("Error: Unable to open the COM port\n");
+        printf("[ERROR]: Unable to open the COM port\n");
         printf("Please check that the robot is on and you have the correct COM port number\n");
         FreeShapeData(&shapes, &numShapes);
         return 1;
@@ -118,21 +118,28 @@ int main()
 
 /* Play game function to control the flow of the game */
     Sleep(500);
-    printf("The game will now begin\n");
-    Sleep(500);
+    /* Small animation for user engagement */
+    printf("Initialising gameplay");
+    for (int i =0; i < 3; i++)
+        {
+            Sleep(300);
+            printf(".");
+        }
+    printf("\n[SUCCESS]: Game ready to play");
+
     int GameResult = PlayGame(shapes, PlayerShapes, BoxSize, ScaleFactor, offsetX, offsetY, Xmin, Ymax);
     Sleep(500);
 
     if (GameResult != 0)
         {
-            printf("Error: GAME OVER\n");
+            printf("[ERROR]: GAME OVER\n");
         }
     else
         {
-            printf("Success: GAME OVER, the system will now reset if you would like to play again\n");
+            printf("[SUCCESS]: GAME OVER, the system will now reset if you would like to play again\n\n");
         }
     
-    printf("The robot will now reset!");
+    printf("The robot will now reset!\n\n");
     Sleep(1000);
 
 /* As stated in the brief return the pen to the grid origin */
@@ -147,7 +154,7 @@ int main()
     
 /* Release all dynamically allocated memory */
     FreeShapeData(&shapes, &numShapes);
-    printf("Success: All shape data has now been successfully released into the abyss\n\n");
+    printf("[SUCCESS]: All shape data has now been successfully released into the abyss\n\n");
     printf("If you would like to play again please remove and replace the paper\n\n");
 
 /* Return the GamePlay() status after robot has reset and memory cleanup */
