@@ -1,0 +1,85 @@
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+[SUCCESS]: Stroke data for SQUARE read successfully!
+[SUCCESS]: Stroke data for INVERTED_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for STAR read successfully!
+[SUCCESS]: Stroke data for RIGHT_ANGLE_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for CROSS read successfully!
+[SUCCESS]: Stroke data for CUSTOM_SHAPE read successfully!
+[SUCCESS]: File was opened, data was read and data was stored all successfully
+[SUCCESS]: 6 shapes loaded from ShapeStrokeData.txt
+
+The game setup will now commence
+A list of shapes will be presented to each player.
+Please select the corresponding number of the shape you would like to select.
+You will each get 3 turns at selecting a valid shape.
+
+Player 1, please select your shape:
+[1] SQUARE
+[2] INVERTED_TRIANGLE
+[3] STAR
+[4] RIGHT_ANGLE_TRIANGLE
+[5] CROSS
+[6] CUSTOM_SHAPE
+
+Selection:0
+
+[ERROR]: Enter a valid selection between 1 and 6
+Attempts remaining: 2
+
+Selection:0
+
+[ERROR]: Enter a valid selection between 1 and 6
+Attempts remaining: 1
+
+Selection:0
+
+[ERROR]: Enter a valid selection between 1 and 6
+[ERROR]: You have made too many attempts to select a valid shape
+
+Would you like to play again? (y/n):y
+Please move or replace the paper if require before beginning the next game
+
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+[SUCCESS]: Stroke data for SQUARE read successfully!
+[SUCCESS]: Stroke data for INVERTED_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for STAR read successfully!
+[SUCCESS]: Stroke data for RIGHT_ANGLE_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for CROSS read successfully!
+[SUCCESS]: Stroke data for CUSTOM_SHAPE read successfully!
+[SUCCESS]: File was opened, data was read and data was stored all successfully
+[SUCCESS]: 6 shapes loaded from ShapeStrokeData.txt
+
+The game setup will now commence
+A list of shapes will be presented to each player.
+Please select the corresponding number of the shape you would like to select.
+You will each get 3 turns at selecting a valid shape.
+
+Player 1, please select your shape:
+[1] SQUARE
+[2] INVERTED_TRIANGLE
+[3] STAR
+[4] RIGHT_ANGLE_TRIANGLE
+[5] CROSS
+[6] CUSTOM_SHAPE
+
+Selection:0
+
+[ERROR]: Enter a valid selection between 1 and 6
+Attempts remaining: 2
+
+Selection:0
+
+[ERROR]: Enter a valid selection between 1 and 6
+Attempts remaining: 1
+
+Selection:0
+
+[ERROR]: Enter a valid selection between 1 and 6
+[ERROR]: You have made too many attempts to select a valid shape
+
+Would you like to play again? (y/n):n
+Thank you for playing :)

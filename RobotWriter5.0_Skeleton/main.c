@@ -50,7 +50,7 @@ int main()
                                 }
                             else if (PlayAgain == 'n' || PlayAgain == 'N')
                                 {
-                                    printf("Thank you for playing :)\n\n");
+                                    printf("[SUCCESS]: GAME OVER - Thank you for playing :)\n\n");
                                     return GameResult;
                                 }
                         }

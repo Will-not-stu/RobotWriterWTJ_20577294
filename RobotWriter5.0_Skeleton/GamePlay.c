@@ -86,8 +86,14 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
             numTurns++;
 
             printf("After %d turns the board currently looks like this:\n\n", numTurns);
+
+            /* Start by displaying column coordinates */
+            printf("         [1]   [2]   [3]  (X)\n\n");
             for (i = 0; i < 3; i++)
                 {
+                    /* Display the row coordinate */
+                    printf("     [%d]  ", 3 - i);
+
                     for (j = 0; j < 3; j++)
                         {
                             Sleep(250);
@@ -110,7 +116,7 @@ int PlayGame(const Shape *shapes, const int PlayerShapes [2], float BoxSize, con
                             printf("---+---+---\n");                      // Horizontal grid lines
                         }
                 }
-                printf("\n");
+                printf("\n    (Y)\n\n");
 
             /* If numTurns >=5 then check for winner begins */
             if (numTurns >= 5)
