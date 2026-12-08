@@ -1,0 +1,5 @@
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+[ERROR]: Invalid y co-ordinate in shape SQUARE, point 1
+Please make sure the y-coordinate is a floating point

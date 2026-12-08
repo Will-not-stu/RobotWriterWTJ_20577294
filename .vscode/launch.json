@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": "c:/Users/wj071/OneDrive - The University of Nottingham/Engineering/Year 3/Computer engineering/Software project/RobotWriterWTJ_20577294/Test folder/Parser testing",
-      "program": "c:/Users/wj071/OneDrive - The University of Nottingham/Engineering/Year 3/Computer engineering/Software project/RobotWriterWTJ_20577294/Test folder/Parser testing/build/Debug/outDebug",
+      "cwd": "c:/Users/wj071/OneDrive - The University of Nottingham/Engineering/Year 3/Computer engineering/Software project/RobotWriterWTJ_20577294/RobotWriter5.0_Skeleton",
+      "program": "c:/Users/wj071/OneDrive - The University of Nottingham/Engineering/Year 3/Computer engineering/Software project/RobotWriterWTJ_20577294/RobotWriter5.0_Skeleton/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [

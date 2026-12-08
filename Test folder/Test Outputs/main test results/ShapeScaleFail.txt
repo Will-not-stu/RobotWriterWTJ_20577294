@@ -1,0 +1,46 @@
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+[SUCCESS]: Stroke data for SQUARE read successfully!
+[SUCCESS]: Stroke data for INVERTED_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for STAR read successfully!
+[SUCCESS]: Stroke data for RIGHT_ANGLE_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for CROSS read successfully!
+[SUCCESS]: File was opened, data was read and data was stored all successfully
+[SUCCESS]: 5 shapes loaded from InvalidCoordinate.txt
+
+The game setup will now commence
+A list of shapes will be presented to each player.
+Please select the corresponding number of the shape you would like to select.
+You will each get 3 turns at selecting a valid shape.
+
+Player 1, please select your shape:
+[1] SQUARE
+[2] INVERTED_TRIANGLE
+[3] STAR
+[4] RIGHT_ANGLE_TRIANGLE
+[5] CROSS
+
+Selection:1
+
+Player 2, please select your shape:
+[2] INVERTED_TRIANGLE
+[3] STAR
+[4] RIGHT_ANGLE_TRIANGLE
+[5] CROSS
+
+Selection:2
+
+Player 1 has selected: SQUARE
+Player 2 has selected: INVERTED_TRIANGLE
+
+The grid you will be playing on is square in dimensions.
+The allowable range of sizes is 30 to 100 [mm] inclusive.
+Please input your grid size in [mm] and within the allowable range.
+You will be given 3 attempts to correctly input the grid size before the game ends.
+
+Please enter a valid grid size in [mm]:50
+
+[SUCCESS]: Grid size was selected successfully
+[ERROR]: The bounding dimensions of 'SQUARE' are 0
+Width: 0.000 and Height: 0.000
