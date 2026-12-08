@@ -5,6 +5,7 @@ void TestValidateMove(void);
 void TestCheckForWinner(void);
 void TestShapeScale(void);
 void TestTransformCoord(void);
+void TestFreeShapeData(void);
 
 void SendCommands(char *buffer)                 // Dummy function for testing purposes
 {
@@ -21,6 +22,8 @@ int main(void)
     //TestCheckForWinner();
     //TestShapeScale();
     //PlayGame function tested in actual main, outputs retained within the test folder
-    TestTransformCoord();
+    //TestTransformCoord();
+    TestFreeShapeData();
+    
     return 0;
 }
