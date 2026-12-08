@@ -4,7 +4,7 @@ void TestGridSelection(void);
 void TestValidateMove(void);
 void TestCheckForWinner(void);
 void TestShapeScale(void);
-void TransformCoord(void);
+void TestTransformCoord(void);
 
 void SendCommands(char *buffer)                 // Dummy function for testing purposes
 {
