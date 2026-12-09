@@ -1,0 +1,108 @@
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+[SUCCESS]: Stroke data for SQUARE read successfully!
+[SUCCESS]: Stroke data for INVERTED_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for STAR read successfully!
+[SUCCESS]: Stroke data for RIGHT_ANGLE_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for CROSS read successfully!
+[SUCCESS]: File was opened, data was read and data was stored all successfully
+Expected number of shapes is 5
+Actual number of shapes = 5
+Valid file test PASSED
+The shapes file is being opened and the data is being extracted
+
+
+
+[ERROR]: Empty file or file reading failure
+Wrong filename test PASSED
+The shapes file is being opened and the data is being extracted
+
+
+
+[ERROR]: Empty file or file reading failure
+Empty file test PASSED
+The shapes file is being opened and the data is being extracted
+
+
+
+[ERROR]: The expected header is 'NumShapes', the header in the file is 'NumOfShapes'
+Wrong header test PASSED
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+[SUCCESS]: Stroke data for SQUARE read successfully!
+[SUCCESS]: Stroke data for INVERTED_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for STAR read successfully!
+[SUCCESS]: Stroke data for RIGHT_ANGLE_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for CROSS read successfully!
+[SUCCESS]: Stroke data for CUSTOM_SHAPE read successfully!
+[SUCCESS]: File was opened, data was read and data was stored all successfully
+Expected number of shapes is 6
+Actual number of shapes = 6
+Custom shape test PASSED
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+
+
+[ERROR]: Invalid y co-ordinate in shape SQUARE, point 1
+Please make sure the y-coordinate is a floating point
+Invalid coordinate test PASSED
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+
+
+[ERROR]: Invalid pen state (2) in shape SQUARE, point 1.
+Please make sure the pen state is either 1 or 0
+Invalid pen state test PASSED
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+
+
+[ERROR]: Invalid x co-ordinate in shape SQUARE, point 5
+Please make sure the x-coordinate is a floating point
+Wrong number of points test PASSED
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+[SUCCESS]: Stroke data for SQUARE read successfully!
+[SUCCESS]: Stroke data for INVERTED_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for STAR read successfully!
+[SUCCESS]: Stroke data for RIGHT_ANGLE_TRIANGLE read successfully!
+[SUCCESS]: Stroke data for CROSS read successfully!
+
+
+[ERROR]: No shape data or file reading failure
+Wrong number of shapes test PASSED
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+[SUCCESS]: Stroke data for SQUARE read successfully!
+
+
+[ERROR]: No stroke data or file reading failure
+Unexpected EOF test PASSED
+The shapes file is being opened and the data is being extracted
+
+
+
+[ERROR]: Empty file or file reading failure
+Insufficient points test PASSED
+The shapes file is being opened and the data is being extracted
+
+
+
+[ERROR]: There is an invalid number of shapes in this file, shapes found = '1'
+Insufficient shapes test PASSED
+The shapes file is being opened and the data is being extracted
+
+[SUCCESS]: File header read correctly
+[SUCCESS]: Stroke data for SQUARE read successfully!
+[SUCCESS]: Stroke data for INVERTED_TRIANGLE read successfully!
+
+
+[ERROR]: Unexpected extra data has been detected in the file!
+Additional data test PASSED

@@ -1,2 +1,0 @@
-gobbledy gook
-This file does contain any shape data

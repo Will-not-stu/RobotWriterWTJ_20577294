@@ -1,0 +1,11 @@
+Test 1: Top left box
+Test PASSED
+
+Test 2: Central box
+Test PASSED
+
+Test 3: Bottom right box
+Test PASSED
+
+Test 4: Mixed shape data in the central box, different offsets, penstate and a non-0 Xmin
+Test PASSED

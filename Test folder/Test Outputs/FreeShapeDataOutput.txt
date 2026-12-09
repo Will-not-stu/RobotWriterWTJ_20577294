@@ -1,0 +1,11 @@
+Test 1: Fully allocated shape data for 2 shapes memory release
+Test PASSED
+
+Test 2: Partially allocated shape data released
+Test PASSED
+
+Test 3: NULL allocated shape data release
+Test PASSED
+
+Test 4: Repeated call of FreeShapeData function
+Test PASSED
