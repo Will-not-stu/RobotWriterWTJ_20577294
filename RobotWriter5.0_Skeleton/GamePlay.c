@@ -149,11 +149,11 @@ int ValidateMove(const int Board[3][3], int CurrentPlayer, int *x, int *y)
     char Input [100], ExtraData;
 
 /* User input validation loop */
-    FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));
+    FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));                                                    // Windows function, comment out if using a mac
     while(1)
         {
             printf("Player %d please enter your selected box co-ordinates 'x y': ", CurrentPlayer);
-            fflush(stdout); 
+            fflush(stdout);                                                                                     
 
             if(fgets(Input, sizeof(Input), stdin) == NULL)
                 {
@@ -251,7 +251,14 @@ void TransformCoord(const Shape *shape, Point *TransformedPoints, float BoxSize,
 int CheckForWinner(const int Board [3][3], int CurrentPlayer, int *StartRow, int *StartColumn, int *EndRow, int *EndColumn)
 {
     int i;
-    Sleep(500);
+
+    /* Small animation for user engagement */
+    printf("Checking for a winner");
+    for (i =0; i < 3; i++)
+        {
+            Sleep(100);
+            printf(".");
+        }
 
     for (i = 0; i <=2; i++)
         {

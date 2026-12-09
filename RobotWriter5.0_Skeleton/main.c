@@ -25,38 +25,45 @@ int main()
     char PlayAgain, ExtraData, Input[100];
     int FirstGame = 1, GameResult = 0, attempts = 0;
 
-/* Play again loop */
+/* Play again loop, preventing the program terminating upon any error and allowing the users to try again */
     while (1)
     {
+
+        /* Prevent try again option being displayed on first game */
         if (FirstGame == 0)
             {
+
+                /* Validate try again selection before allowing game to restart */
                 while (1)
                 {
+                    FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));    // Windows function, comment out if using a mac, discards any previous input before next prompt
+                    
                     printf("\nWould you like to play again? (y/n):");
-                    fflush(stdout);
+                    fflush(stdout);                                             // The previous printf statement must be displayed before the program looks for input
 
                     if (fgets(Input, sizeof(Input), stdin) == NULL)
                         {
                             return GameResult;
                         }
 
-                    if (sscanf(Input, " %c %c", &PlayAgain, &ExtraData) == 1)
+                    if (sscanf(Input, " %c %c", &PlayAgain, &ExtraData) == 1)           // Extract a single character and checks for any additional unwanted input
                         {
                             if (PlayAgain == 'y' || PlayAgain == 'Y')
                                 {
-                                    printf("Please move or replace the paper if require before beginning the next game\n\n");
-                                    break;
+                                    printf("\nPlease move or replace the paper if require before beginning the next game\n\n");
+                                    break;                                              // break leaves the input validation loop and begins a new game
                                 }
                             else if (PlayAgain == 'n' || PlayAgain == 'N')
                                 {
-                                    printf("[SUCCESS]: GAME OVER - Thank you for playing :)\n\n");
+                                    printf("\n[SUCCESS]: GAME OVER - Thank you for playing :)\n\n");
                                     return GameResult;
                                 }
                         }
                     
                     printf("\n\n[ERROR]: Please enter either y/Y or n/N\n");
                     attempts++;
-
+                    
+                    /* Terminate the program after 3 attempts have been had */
                     if (attempts >= 3)
                         {
                             printf("\n\n[ERROR]: You have made too many attempts trying to enter y/n\n");
