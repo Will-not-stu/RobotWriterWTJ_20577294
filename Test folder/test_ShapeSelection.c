@@ -1,11 +1,10 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
 #include "../RobotWriter5.0_Skeleton/ShapeData.h"
 #include "../RobotWriter5.0_Skeleton/GameSetup.h"
 
 
-void SelectionTests(Shape *shapes, int numShapes, int ExpectedShape1, int ExpectedShape2);
+void ShapeSelectionTests(Shape *shapes, int numShapes, int ExpectedShape1, int ExpectedShape2);
 
 void TestShapeSelection(void)
 {
@@ -19,30 +18,30 @@ void TestShapeSelection(void)
     strcpy(shapes[4].shapeName, "CUSTOM_SHAPE");
 
     printf("Test 1 - Valid shape index selection, P1 = 1, P2 = 3\n");
-    SelectionTests(shapes, numShapes, 0, 2);
+    ShapeSelectionTests(shapes, numShapes, 0, 2);
 
     printf("Test 2 - Below the range shape index selection, P1 = -1, P1 = 1 P2 = 2\n");
-    SelectionTests(shapes, numShapes, 0, 1);
+    ShapeSelectionTests(shapes, numShapes, 0, 1);
 
     printf("Test 3 - Above the range index selection, P1 = 6, P1 = 5, P2 = 4\n");
-    SelectionTests(shapes, numShapes, 4, 3);
+    ShapeSelectionTests(shapes, numShapes, 4, 3);
 
     printf("Test 4 - Duplicate shape index selection, P1 = 1, P2 = 1, P2 = 3\n");
-    SelectionTests(shapes, numShapes, 0, 2);
+    ShapeSelectionTests(shapes, numShapes, 0, 2);
 
     printf("Test 5 - Zero shape index selection, P1 = 0, P1 = 1, P2 = 3\n");
-    SelectionTests(shapes, numShapes, 0, 2);
+    ShapeSelectionTests(shapes, numShapes, 0, 2);
 
     printf("Test 6 - Non-numerical shape index selection, P1 = abc, P1 = 1, P2 = 3\n");
-    SelectionTests(shapes, numShapes, 0, 2);
+    ShapeSelectionTests(shapes, numShapes, 0, 2);
 
     printf("Test 7 - Multiple Invalid inputs, P1 = -1, P1 = -1, P1 = -1\n");
-    SelectionTests(shapes, numShapes, -1, 0);
+    ShapeSelectionTests(shapes, numShapes, -1, 0);
     printf("A failed test here is actually successful");
 
 }
 
-void SelectionTests(Shape *shapes, int numShapes, int ExpectedShape1, int ExpectedShape2)
+void ShapeSelectionTests(Shape *shapes, int numShapes, int ExpectedShape1, int ExpectedShape2)
 {
     int player1Shape = -1, player2Shape = -1;
 

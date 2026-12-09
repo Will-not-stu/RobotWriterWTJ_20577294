@@ -134,8 +134,8 @@ void DrawWinningLine(float BoxSize, int StartRow, int StartColumn, int EndRow, i
     else if (StartColumn == EndColumn)
         {
             StartY = -offsetY;
-            EndY = -GridSize + offsetX;
-            StartX = EndX = (StartRow + 0.5f) * BoxSize;
+            EndY = -GridSize + offsetY;
+            StartX = EndX = (StartColumn + 0.5f) * BoxSize;
         }
 
 /* Alternate diagonal win */

@@ -5,7 +5,7 @@ void TestValidation(int Board[3][3], int CurrentPlayer, int *x, int *y);
 
 void TestValidateMove(void)
 {
-    int Board[3][3], CurrentPlayer = 1, x = 0, y = 0;
+    int Board[3][3] = {0}, CurrentPlayer = 1, x = 0, y = 0;
 
     printf("Test 1 - Valid box selection, x = 1, y = 3\n");
     TestValidation(Board, CurrentPlayer, &x, &y);

@@ -24,12 +24,12 @@ void TestFreeShapeData(void)
 
     if (shapes[0].points == NULL || shapes[1].points == NULL)
         {
-            FreeShapeData(shapes, numShapes);
+            FreeShapeData(&shapes, &numShapes);
             printf("Stroke allocation failed before test could proceed\n\n");
             return;
         }
 
-    FreeShapeData(shapes, numShapes);
+    FreeShapeData(&shapes, &numShapes);
     if (shapes == NULL && numShapes == 0)
         {
             printf("Test PASSED\n\n");
@@ -53,12 +53,12 @@ void TestFreeShapeData(void)
     shapes[1].points = NULL;
     if (shapes[0].points == NULL)
         {
-            FreeShapeData(shapes, numShapes);
+            FreeShapeData(&shapes, &numShapes);
             printf("Stroke allocation failed before test could proceed\n\n");
             return;
         }
 
-    FreeShapeData(shapes, numShapes);
+    FreeShapeData(&shapes, &numShapes);
     if (shapes == NULL && numShapes == 0)
         {
             printf("Test PASSED\n\n");
@@ -80,7 +80,7 @@ void TestFreeShapeData(void)
     shapes[0].points = NULL;
     shapes[1].points = NULL;
 
-    FreeShapeData(shapes, numShapes);
+    FreeShapeData(&shapes, &numShapes);
     if (shapes == NULL && numShapes == 0)
         {
             printf("Test PASSED\n\n");
@@ -104,13 +104,13 @@ void TestFreeShapeData(void)
 
     if (shapes[0].points == NULL)
         {
-            FreeShapeData(shapes, numShapes);
+            FreeShapeData(&shapes, &numShapes);
             printf("Stroke allocation failed before test could proceed\n\n");
             return;
         }
 
-    FreeShapeData(shapes, numShapes);
-    FreeShapeData(shapes, numShapes);
+    FreeShapeData(&shapes, &numShapes);
+    FreeShapeData(&shapes, &numShapes);
     if (shapes == NULL && numShapes == 0)
         {
             printf("Test PASSED\n\n");

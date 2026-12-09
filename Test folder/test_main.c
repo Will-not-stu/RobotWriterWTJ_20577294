@@ -15,7 +15,7 @@ void SendCommands(char *buffer)                 // Dummy function for testing pu
 
 int main(void)
 {
-    //TestReadShapesFile();                     // Each test must be commented out when a new one is implemented
+    //TestReadShapesFile();                     // To test each function comment it in, or test all at once
     //TestShapeSelection();
     //TestGridSelection();
     //TestValidateMove();

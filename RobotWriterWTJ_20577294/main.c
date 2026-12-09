@@ -20,7 +20,7 @@
 #include "GamePlay.h"
 
 
-int main()
+int main(void)
 {
     char PlayAgain, ExtraData, Input[100];
     int FirstGame = 1, GameResult = 0, attempts = 0;
