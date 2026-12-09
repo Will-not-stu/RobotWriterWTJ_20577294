@@ -259,7 +259,8 @@ int CheckForWinner(const int Board [3][3], int CurrentPlayer, int *StartRow, int
             Sleep(100);
             printf(".");
         }
-
+    Sleep(100);
+    printf("\n\n");
     for (i = 0; i <=2; i++)
         {
         /* Check rows for a winner */

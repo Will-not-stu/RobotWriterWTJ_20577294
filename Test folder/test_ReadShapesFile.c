@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "../RobotWriter5.0_Skeleton/ShapeData.h"
+#include "../RobotWriterWTJ_20577294/ShapeData.h"
 
 void ReadTest1(void);
 void ReadTest2(void);
@@ -12,6 +12,10 @@ void ReadTest6(void);
 void ReadTest7(void);
 void ReadTest8(void);
 void ReadTest9(void);
+void ReadTest10(void);
+void ReadTest11(void);
+void ReadTest12(void);
+void ReadTest13(void);
 
 
 
@@ -25,7 +29,11 @@ void TestReadShapesFile(void)
     ReadTest6();
     ReadTest7();
     ReadTest8();
-    ReadTest9();                           
+    ReadTest9(); 
+    ReadTest10();
+    ReadTest11();
+    ReadTest12();
+    ReadTest13();                          
 }
 
 void ReadTest1(void)
@@ -225,6 +233,94 @@ void ReadTest9(void)
     else
     {
         printf("Wrong number of shapes test FAILED\n");
+    }
+
+/* Release dynamically stored array */
+    if (shapes != NULL)
+    {
+        FreeShapeData(&shapes, &numShapes);
+    }
+}
+
+void ReadTest10(void)
+{
+    const char *FileName = "Test folder/Test inputs/Read file tests/UnexpectedEOF.txt"; 
+    Shape *shapes = NULL;           
+    int numShapes = 0;              
+
+    if(ReadShapesFile(FileName, &shapes, &numShapes) != 0)
+    {
+        printf("Unexpected EOF test PASSED\n");
+    }
+    else
+    {
+        printf("Unexpected EOF test FAILED\n");
+    }
+
+/* Release dynamically stored array */
+    if (shapes != NULL)
+    {
+        FreeShapeData(&shapes, &numShapes);
+    }
+}
+
+void ReadTest11(void)
+{
+    const char *FileName = "Test folder/Test inputs/Read file tests/InsufficientPoints.txt"; 
+    Shape *shapes = NULL;           
+    int numShapes = 0;              
+
+    if(ReadShapesFile(FileName, &shapes, &numShapes) != 0)
+    {
+        printf("Insufficient points test PASSED\n");
+    }
+    else
+    {
+        printf("Insufficient points test FAILED\n");
+    }
+
+/* Release dynamically stored array */
+    if (shapes != NULL)
+    {
+        FreeShapeData(&shapes, &numShapes);
+    }
+}
+
+void ReadTest12(void)
+{
+    const char *FileName = "Test folder/Test inputs/Read file tests/InsufficientShapes.txt"; 
+    Shape *shapes = NULL;           
+    int numShapes = 0;              
+
+    if(ReadShapesFile(FileName, &shapes, &numShapes) != 0)
+    {
+        printf("Insufficient shapes test PASSED\n");
+    }
+    else
+    {
+        printf("Insufficient shapes test FAILED\n");
+    }
+
+/* Release dynamically stored array */
+    if (shapes != NULL)
+    {
+        FreeShapeData(&shapes, &numShapes);
+    }
+}
+
+void ReadTest13(void)
+{
+    const char *FileName = "Test folder/Test inputs/Read file tests/AdditionalData.txt"; 
+    Shape *shapes = NULL;           
+    int numShapes = 0;              
+
+    if(ReadShapesFile(FileName, &shapes, &numShapes) != 0)
+    {
+        printf("Additional data test PASSED\n");
+    }
+    else
+    {
+        printf("Additional data test FAILED\n");
     }
 
 /* Release dynamically stored array */

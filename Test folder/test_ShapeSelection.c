@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
-#include "../RobotWriter5.0_Skeleton/ShapeData.h"
-#include "../RobotWriter5.0_Skeleton/GameSetup.h"
+#include "../RobotWriterWTJ_20577294/ShapeData.h"
+#include "../RobotWriterWTJ_20577294/GameSetup.h"
 
 
 void ShapeSelectionTests(Shape *shapes, int numShapes, int ExpectedShape1, int ExpectedShape2);
@@ -38,6 +38,14 @@ void TestShapeSelection(void)
     printf("Test 7 - Multiple Invalid inputs, P1 = -1, P1 = -1, P1 = -1\n");
     ShapeSelectionTests(shapes, numShapes, -1, 0);
     printf("A failed test here is actually successful");
+
+    printf("Test 8 - Excess inputs, P1 = 12, P1 = 1, P2 = 3\n");
+    ShapeSelectionTests(shapes, numShapes, 0, 2);
+
+    printf("Test 9 - Attempts counter reset, P1 = 0, P1 = 0, P1 =1, P2 = 0, P2 = 0, P2 = 2\n");
+    ShapeSelectionTests(shapes, numShapes, 0, 1);
+    
+    
 
 }
 
