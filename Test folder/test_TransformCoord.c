@@ -84,7 +84,7 @@ void TestTransformCoord(void)
     printf("Test 4: Mixed shape data in the central box, different offsets, penstate and a non-0 Xmin\n");
     memcpy(points, (Point[3]){{11, 0, 1}, {11, 13, 1}, {3, 0, 1}}, sizeof(points));
     x = 2, y = 2, ScaleFactor = 2.0f, offsetX = 7.0f, offsetY = 2.0f, Xmin = 3.0f, Ymax = 13.0f;
-    memcpy(ExpectedPoints, (Point[4]){{31, -58, 0}, {53, -58, 1}, {23, -32, 0}, {37, -58, 1}}, sizeof(ExpectedPoints));
+    memcpy(ExpectedPoints, (Point[4]){{31, -58, 0}, {53, -58, 1}, {53, -32, 1}, {37, -58, 1}}, sizeof(ExpectedPoints));
     TransformCoord(&shape, TransformedPoints, BoxSize, ScaleFactor, offsetX, offsetY, Xmin, Ymax, x, y);
     for(i = 0; i < shape.numPoints + 1; i++)
         {
