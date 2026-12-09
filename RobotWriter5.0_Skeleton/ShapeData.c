@@ -31,7 +31,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
 /* Check that the file opens correctly */
     if (file == NULL)
     {
-        printf("[ERROR]: Unable to open '%s'\n", FileName);
+        printf("\n\n[ERROR]: Unable to open '%s'\n", FileName);
         printf("Please make sure the filename is correct and try again!\n");
         return 1;
     }
@@ -42,21 +42,21 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
     switch(HeaderResult)
         {
             case EOF:                                                   
-                printf("[ERROR]: Empty file or file reading failure\n");
+                printf("\n\n[ERROR]: Empty file or file reading failure\n");
                 fclose(file);
                 return 1;
             case 0:
-                printf("[ERROR]: Unable to read file header\n");
+                printf("\n\n[ERROR]: Unable to read file header\n");
                 fclose(file);
                 return 1;
             case 1:
-                printf("[ERROR]: Missing header or invalid number of shapes in header\n");
+                printf("\n\n[ERROR]: Missing header or invalid number of shapes in header\n");
                 fclose(file);
                 return 1;
             case 2:
                 break;
             default:
-                printf("[ERROR]: An unexpected error has occurred while reading the file\n");
+                printf("\n\n[ERROR]: An unexpected error has occurred while reading the file\n");
                 fclose(file);
                 return 1;
         }
@@ -64,13 +64,13 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
 /* Check that the file header is as expected and that it says there is shapes in the file */    
     if (strcmp(Header, "NumShapes") != 0)
         {
-            printf("[ERROR]: The expected header is 'NumShapes', the header in the file is '%s'\n", Header);
+            printf("\n\n[ERROR]: The expected header is 'NumShapes', the header in the file is '%s'\n", Header);
             fclose(file);
             return 1;
         }
     if (*numShapes < 2)                                                 // 2 shapes are required to play tic tac toe
         {
-            printf("[ERROR]: There is an invalid number of shapes in this file, shapes found = '%d'\n", *numShapes);
+            printf("\n\n[ERROR]: There is an invalid number of shapes in this file, shapes found = '%d'\n", *numShapes);
             fclose(file);
             return 1;
         }  
@@ -83,7 +83,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
                                                                         // Memory has been made for the shapes but not the stroke data
     if (*shapes == NULL)
         {
-            printf("[ERROR]: Shape memory allocation failed\n");
+            printf("\n\n[ERROR]: Shape memory allocation failed\n");
             FreeShapeData(shapes, numShapes);
             fclose(file);
             return 1;
@@ -96,24 +96,24 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
             switch(HeaderResult)
                 {
                     case EOF:                                                   
-                        printf("[ERROR]: No shape data or file reading failure\n");
+                        printf("\n\n[ERROR]: No shape data or file reading failure\n");
                         FreeShapeData(shapes, numShapes);
                         fclose(file);
                         return 1;
                     case 0:
-                        printf("[ERROR]: Unable to read shape name\n");
+                        printf("\n\n[ERROR]: Unable to read shape name\n");
                         FreeShapeData(shapes, numShapes);
                         fclose(file);
                         return 1;
                     case 1:
-                        printf("[ERROR]: Missing or invalid number of points in shape data\n");
+                        printf("\n\n[ERROR]: Missing or invalid number of points in shape data\n");
                         FreeShapeData(shapes, numShapes);
                         fclose(file);
                         return 1;
                     case 2:
                         break;
                     default:
-                        printf("[ERROR]: An unexpected error has occurred while reading the shape data\n");
+                        printf("\n\n[ERROR]: An unexpected error has occurred while reading the shape data\n");
                         FreeShapeData(shapes, numShapes);
                         fclose(file);
                         return 1;
@@ -122,7 +122,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
 /* Check that there is enough points to draw a shape not a line */
             if ((*shapes)[i].numPoints < 3)                                                         // Invalid stroke data will get caught later on by ShapeScale and TransformCoord
                 {
-                    printf("[ERROR]: There is not a sufficient amount of points to draw a 2D shape, points found = '%d' for the '%s'\n", (*shapes)[i].numPoints, (*shapes)[i].shapeName);
+                    printf("\n\n[ERROR]: There is not a sufficient amount of points to draw a 2D shape, points found = '%d' for the '%s'\n", (*shapes)[i].numPoints, (*shapes)[i].shapeName);
                     FreeShapeData(shapes, numShapes);
                     fclose(file);
                     return 1;
@@ -131,8 +131,8 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
  /* Allocating an array for the stroke data with numPoint indexes the size of the Point structure */           
             (*shapes)[i].points = calloc((*shapes)[i].numPoints, sizeof(Point));     
             if((*shapes)[i].points == NULL)
-                {
-                    printf("[ERROR]: Stroke data memory allocation failed for the %s\n", (*shapes)[i].shapeName);
+                { 
+                    printf("\n\n[ERROR]: Stroke data memory allocation failed for the %s\n", (*shapes)[i].shapeName);
                     FreeShapeData(shapes, numShapes);
                     fclose(file);
                     return 1;
@@ -147,24 +147,24 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
                     switch(PointData)
                         {
                             case EOF:
-                                printf("[ERROR]: No stroke data or file reading failure\n");                                              // Unexpected EOF detetcted
+                                printf("\n\n[ERROR]: No stroke data or file reading failure\n");                                              // Unexpected EOF detetcted
                                 FreeShapeData(shapes, numShapes);
                                 fclose(file);
                                 return 1;
                             case 0:
-                                printf("[ERROR]: Invalid x co-ordinate in shape %s, point %d\n", (*shapes)[i].shapeName, j + 1);          // Checking for correct data type and that data is there as expected
+                                printf("\n\n[ERROR]: Invalid x co-ordinate in shape %s, point %d\n", (*shapes)[i].shapeName, j + 1);          // Checking for correct data type and that data is there as expected
                                 printf("Please make sure the x-coordinate is a floating point\n");
                                 FreeShapeData(shapes, numShapes);
                                 fclose(file);
                                 return 1;
                             case 1:
-                                printf("[ERROR]: Invalid y co-ordinate in shape %s, point %d\n", (*shapes)[i].shapeName, j + 1);          // Checking for correct data type and that data is there as expected
+                                printf("\n\n[ERROR]: Invalid y co-ordinate in shape %s, point %d\n", (*shapes)[i].shapeName, j + 1);          // Checking for correct data type and that data is there as expected
                                 printf("Please make sure the y-coordinate is a floating point\n");
                                 FreeShapeData(shapes, numShapes);
                                 fclose(file);
                                 return 1;
                             case 2:
-                                printf("[ERROR]: Invalid penState in shape %s, point %d\n", (*shapes)[i].shapeName, j + 1);              // Checking for correct data type and that data is there as expected
+                                printf("\n\n[ERROR]: Invalid penState in shape %s, point %d\n", (*shapes)[i].shapeName, j + 1);              // Checking for correct data type and that data is there as expected
                                 printf("Please make sure the pen state is an integer\n");
                                 FreeShapeData(shapes, numShapes);
                                 fclose(file);
@@ -172,7 +172,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
                             case 3:                                                                                                     // All data read successfully as expected
                                 break;
                             default:
-                                printf("[ERROR]: An unexpected error has occurred while reading the stroke data\n");
+                                printf("\n\n[ERROR]: An unexpected error has occurred while reading the stroke data\n");
                                 FreeShapeData(shapes, numShapes);
                                 fclose(file);
                                 return 1;
@@ -181,7 +181,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
 /* Now checking that the data read is within the correct ranges */
                     if ((*shapes)[i].points[j].penState != 0 && (*shapes)[i].points[j].penState != 1)                         // Checking for valid pen state "0" or "1"
                         {
-                            printf("[ERROR]: Invalid pen state (%d) in shape %s, point %d.\n", (*shapes)[i].points[j].penState, (*shapes)[i].shapeName, j + 1);
+                            printf("\n\n[ERROR]: Invalid pen state (%d) in shape %s, point %d.\n", (*shapes)[i].points[j].penState, (*shapes)[i].shapeName, j + 1);
                             printf("Please make sure the pen state is either 1 or 0\n");
                             FreeShapeData(shapes, numShapes);
                             fclose(file);
@@ -189,7 +189,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
                         }
                     if ((*shapes)[i].points[j].x < 0 || !isfinite((*shapes)[i].points[j].x))                                         // Checking for valid coordinates >= 0 and not infinite
                         {
-                            printf("[ERROR]: Invalid x co-ordinate (%f) in shape %s, point %d\n", (*shapes)[i].points[j].x, (*shapes)[i].shapeName, j + 1);
+                            printf("\n\n[ERROR]: Invalid x co-ordinate (%f) in shape %s, point %d\n", (*shapes)[i].points[j].x, (*shapes)[i].shapeName, j + 1);
                             printf("Please make sure the x co-ordinate is > 0 and not infinite\n");
                             FreeShapeData(shapes, numShapes);
                             fclose(file);
@@ -197,7 +197,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
                         }
                     if ((*shapes)[i].points[j].y < 0 || !isfinite((*shapes)[i].points[j].y))                                         // Checking for valid coordinates >= 0 and not infinite
                         {
-                            printf("[ERROR]: Invalid y co-ordinate(%f) in shape %s, point %d\n", (*shapes)[i].points[j].y, (*shapes)[i].shapeName, j + 1);
+                            printf("\n\n[ERROR]: Invalid y co-ordinate(%f) in shape %s, point %d\n", (*shapes)[i].points[j].y, (*shapes)[i].shapeName, j + 1);
                             printf("Please make sure your y co-ordinate is > 0 and not infinite\n");
                             FreeShapeData(shapes, numShapes);
                             fclose(file);
@@ -212,7 +212,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
 /* Check for any extra data excluding blank lines or file reading errors */
         if (fscanf(file, " %c", &ExtraData) != EOF)             // SPACE %c does not cause an error to be triggered for spaces, white lines or tabs
         {
-            printf("[ERROR]: Unexpected extra data has been detected in the file!\n");
+            printf("\n\n[ERROR]: Unexpected extra data has been detected in the file!\n");
             FreeShapeData(shapes, numShapes);
             fclose(file);
             return 1;
@@ -220,7 +220,7 @@ int ReadShapesFile(const char *FileName, Shape **shapes, int *numShapes) // The 
 
         if (ferror(file))                                       
         {
-            printf("[ERROR]: File reading error has occurred!\n");
+            printf("\n\n[ERROR]: File reading error has occurred!\n");
             FreeShapeData(shapes, numShapes);                                      
             fclose(file);
             return 1;

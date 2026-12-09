@@ -10,6 +10,7 @@
 
 
 #include <stdio.h>
+#include <math.h>
 
 #include "Drawing.h"
 #include "serial.h"                                     // Allows for SendCommands ot be accessed
@@ -109,16 +110,40 @@ void DrawShape(const Point *TransformedPoints, int NumPoints)
 
 }
 
-void DrawWinningLine(float BoxSize, int StartRow, int StartColumn, int EndRow, int EndColumn)
+void DrawWinningLine(float BoxSize, int StartRow, int StartColumn, int EndRow, int EndColumn, float offsetX, float offsetY)
 {
-    float StartX, StartY, EndX, EndY;
+    float StartX, StartY, EndX, EndY, GridSize = 3.0f * BoxSize;        // Re-calculate GridSize
     char buffer [100];
+    float DiagOffset = fmaxf(offsetX, offsetY);                         // Allows for diagonal winning line to pass through centres of bounding dimensions
 
-/* Identify start and end coordinates of winning line, this assumes the winning line starts and ends in the middle of the boxes */
-    StartX = (StartColumn + 0.5f) * BoxSize;
-    StartY = -(StartRow + 0.5f) * BoxSize;
-    EndX = (EndColumn + 0.5f) * BoxSize;
-    EndY = -(EndRow + 0.5f) * BoxSize;
+/* Identify start and end coordinates of winning line, this assumes the winning line starts and ends at the extremities of the padded boxes, and the default is a leading diagonal win */
+    StartX = DiagOffset;
+    StartY = -DiagOffset;
+    EndX = GridSize - DiagOffset;
+    EndY = -GridSize + DiagOffset;
+
+/* Horizontal win */
+    if (StartRow == EndRow)
+        {
+            StartX = offsetX;
+            EndX = GridSize - offsetX;
+            StartY = EndY = -(StartRow + 0.5f) * BoxSize;
+        }
+
+/* Vertical win */
+    else if (StartColumn == EndColumn)
+        {
+            StartY = -offsetY;
+            EndY = -GridSize + offsetX;
+            StartX = EndX = (StartRow + 0.5f) * BoxSize;
+        }
+
+/* Alternate diagonal win */
+    else if (StartColumn > EndColumn)
+        {
+            StartX = GridSize - DiagOffset;
+            EndX = DiagOffset;
+        }
 
 /* Send the Gcode instructions, no loop required as one singular line */
     /* Ensure pen is raised */
@@ -140,4 +165,5 @@ void DrawWinningLine(float BoxSize, int StartRow, int StartColumn, int EndRow, i
     /* Raise the pen just to make sure when returning to the origin it doesn't draw a line */
     sprintf(buffer, "S0\n");
     SendCommands(buffer);
+    
 }

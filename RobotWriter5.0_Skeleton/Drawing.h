@@ -12,7 +12,7 @@ void GridDrawing(float GridSize, float BoxSize);
 void DrawShape(const Point *TransformedPoints, int NumPoints);      
 
 /* Generates the g code using the supplied winning line co-ordinates and produces the line from the centre of the start and end shape */
-void DrawWinningLine(float BoxSize, int StartRow, int StartColumn, int EndRow, int EndColumn);
+void DrawWinningLine(float BoxSize, int StartRow, int StartColumn, int EndRow, int EndColumn, float offsetX, float offsetY);
 
 
 

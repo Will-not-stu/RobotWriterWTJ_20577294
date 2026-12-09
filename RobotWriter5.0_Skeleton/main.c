@@ -8,7 +8,6 @@
 */
 
 #include <stdio.h>
-#include <stdlib.h>
 #include <conio.h>
 #include <windows.h>
 #include "rs232.h"
@@ -55,12 +54,12 @@ int main()
                                 }
                         }
                     
-                    printf("[ERROR]: Please enter either y/Y or n/N\n");
+                    printf("\n\n[ERROR]: Please enter either y/Y or n/N\n");
                     attempts++;
 
                     if (attempts >= 3)
                         {
-                            printf("[ERROR]: You have made too many attempts trying to enter y/n\n");
+                            printf("\n\n[ERROR]: You have made too many attempts trying to enter y/n\n");
                             return 1;
                         }
                     
@@ -133,7 +132,7 @@ int main()
         // If we cannot open the port then give up immediatly
         if ( CanRS232PortBeOpened() == -1 )
         {
-            printf("[ERROR]: Unable to open the COM port\n");
+            printf("\n\n[ERROR]: Unable to open the COM port\n");
             printf("Please check that the robot is on and you have the correct COM port number\n");
             FreeShapeData(&shapes, &numShapes);
             continue;
@@ -163,7 +162,7 @@ int main()
         Sleep(500);
 
     /* Draw the grid */
-        printf("\nThe grid is now being drawn\n");
+        printf("\nThe grid is now being drawn\n\n");
         GridDrawing(GridSize, BoxSize);
         sprintf(buffer, "S0\n");
         SendCommands(buffer);
@@ -179,14 +178,14 @@ int main()
                 Sleep(300);
                 printf(".");
             }
-        printf("\n[SUCCESS]: Game ready to play");
+        printf("\n\n[SUCCESS]: Game ready to play");
 
         GameResult = PlayGame(shapes, PlayerShapes, BoxSize, ScaleFactor, offsetX, offsetY, Xmin, Ymax);
         Sleep(500);
 
         if (GameResult != 0)
             {
-                printf("[ERROR]: GAME OVER, please wait for the robot to reset\n\n");
+                printf("\n\n[ERROR]: GAME OVER, please wait for the robot to reset\n\n");
             }
         else
             {
