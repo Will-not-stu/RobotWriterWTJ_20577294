@@ -43,7 +43,7 @@ int ShapeSelection(Shape *shapes, int numShapes, int *player1Shape, int *player2
                 }
 
 /* Validate player selection */
-            FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));            // Function from the windows.h library discards pending input before requesting a selection, comment out if using a mac
+            FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));            // Function from the windows.h library discards pending input before requesting a selection, COMMENT OUT IF USING A MAC
             while(1)
                 {
                 printf("\nSelection:");
@@ -127,7 +127,7 @@ int GridSizeSelection(float *GridSize)
     Sleep(500);
 
 /* Validating user input */
-    FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));                                // Windows function, comment out if using a mac
+    FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));                                // Windows function, COMMENT OUT IF USING A MAC
     while(1)                            // Using same validation method as ShapeSelection()
         {
             printf("Please enter a valid grid size in [mm]:");

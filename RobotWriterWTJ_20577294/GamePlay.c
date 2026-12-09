@@ -149,7 +149,7 @@ int ValidateMove(const int Board[3][3], int CurrentPlayer, int *x, int *y)
     char Input [100], ExtraData;
 
 /* User input validation loop */
-    FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));                                                    // Windows function, comment out if using a mac
+    FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));                                                    // Windows function, COMMENT OUT IF USING A MAC
     while(1)
         {
             printf("Player %d please enter your selected box co-ordinates 'x y': ", CurrentPlayer);

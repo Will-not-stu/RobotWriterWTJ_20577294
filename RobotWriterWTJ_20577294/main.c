@@ -36,7 +36,7 @@ int main(void)
                 /* Validate try again selection before allowing game to restart */
                 while (1)
                 {
-                    FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));    // Windows function, comment out if using a mac, discards any previous input before next prompt
+                    FlushConsoleInputBuffer(GetStdHandle(STD_INPUT_HANDLE));    // Windows function, COMMENT OUT IF USING A MAC, discards any previous input before next prompt
                     
                     printf("\nWould you like to play again? (y/n):");
                     fflush(stdout);                                             // The previous printf statement must be displayed before the program looks for input
