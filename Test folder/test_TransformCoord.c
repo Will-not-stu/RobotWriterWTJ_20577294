@@ -41,7 +41,7 @@ void TestTransformCoord(void)
     x = 2, y = 2;
     memcpy(ExpectedPoints, (Point[4]){{32, -58, 0}, {58, -58, 1}, {58, -32, 1}, {32, -58, 1}}, sizeof(ExpectedPoints));
     TransformCoord(&shape, TransformedPoints, BoxSize, ScaleFactor, offsetX, offsetY, Xmin, Ymax, x, y);
-    for(i = 0; i >= shape.numPoints + 1; i++)
+    for(i = 0; i < shape.numPoints + 1; i++)
         {
             if (fabsf(TransformedPoints[i].x - ExpectedPoints[i].x) >= 0.001f || fabsf(TransformedPoints[i].y - ExpectedPoints[i].y) >= 0.001f || TransformedPoints[i].penState != ExpectedPoints[i].penState)
                 {
@@ -63,7 +63,7 @@ void TestTransformCoord(void)
     x = 3, y = 1;
     memcpy(ExpectedPoints, (Point[4]){{62, -88, 0}, {88, -88, 1}, {88, -62, 1}, {62, -88, 1}}, sizeof(ExpectedPoints));
     TransformCoord(&shape, TransformedPoints, BoxSize, ScaleFactor, offsetX, offsetY, Xmin, Ymax, x, y);
-    for(i = 0; i >= shape.numPoints + 1; i++)
+    for(i = 0; i < shape.numPoints + 1; i++)
         {
             if (fabsf(TransformedPoints[i].x - ExpectedPoints[i].x) >= 0.001f || fabsf(TransformedPoints[i].y - ExpectedPoints[i].y) >= 0.001f || TransformedPoints[i].penState != ExpectedPoints[i].penState)
                 {
@@ -86,7 +86,7 @@ void TestTransformCoord(void)
     x = 2, y = 2, ScaleFactor = 2.0f, offsetX = 7.0f, offsetY = 2.0f, Xmin = 3.0f, Ymax = 13.0f;
     memcpy(ExpectedPoints, (Point[4]){{31, -58, 0}, {53, -58, 1}, {23, -32, 0}, {37, -58, 1}}, sizeof(ExpectedPoints));
     TransformCoord(&shape, TransformedPoints, BoxSize, ScaleFactor, offsetX, offsetY, Xmin, Ymax, x, y);
-    for(i = 0; i >= shape.numPoints + 1; i++)
+    for(i = 0; i < shape.numPoints + 1; i++)
         {
             if (fabsf(TransformedPoints[i].x - ExpectedPoints[i].x) >= 0.001f || fabsf(TransformedPoints[i].y - ExpectedPoints[i].y) >= 0.001f || TransformedPoints[i].penState != ExpectedPoints[i].penState)
                 {
